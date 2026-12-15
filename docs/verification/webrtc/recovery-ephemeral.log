@@ -1,0 +1,4 @@
+{"scope":"synthetic-native-chrome-recovery","samples":1,"captureRecoveredMs":1354,"approvedStateVerifiedMs":2089,"physicalDevice":false}
+PASS: immediate SIGKILL after native durable acknowledgement restores approved workspace/state with a new host generation
+PASS: native restart restores approved checkpoint/state into fresh Chrome; cookies, login storage and unapproved drafts are absent
+PASS: lost-ack same-context reload reads latest durable revision; corrupt checkpoint explicitly unavailable

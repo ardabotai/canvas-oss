@@ -1,0 +1,59 @@
+{
+  "name": "nova-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "prepare:renderer": "node script/build-renderer.mjs",
+    "dev": "pnpm prepare:renderer && node script/run.mjs --dev",
+    "build": "pnpm prepare:renderer && pnpm prepare:skill && next build",
+    "start": "node script/run.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm prepare:renderer && pnpm prepare:preview && vitest run",
+    "e2e": "playwright test",
+    "prepare:skill": "node script/build-skill.mjs",
+    "test:connections": "node script/connections.mjs test",
+    "test:container": "node script/qualify-container.mjs",
+    "test:load": "node script/load-connections.mjs",
+    "prepare:preview": "node preview-worker/build.mjs",
+    "eval:components": "pnpm prepare:renderer && pnpm prepare:preview && NOVA_COMPONENT_EVAL=1 vitest run tests/component-eval.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.1",
+    "express": "5.1.0",
+    "next": "16.3.6",
+    "posthog-js": "1.438.3",
+    "qrcode": "1.5.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "0.0.1",
+    "ws": "^8.18.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pngjs": "^6.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.18.0",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "browserslist": [
+    "chrome >= 90",
+    "firefox >= 90",
+    "safari >= 14",
+    "edge >= 90"
+  ]
+}

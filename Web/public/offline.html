@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5f4f0" />
+    <title>canvas / offline</title>
+    <style>
+      @font-face { font-family:CanvasMono; src:url('/brand/canvas/fonts/FragmentMono.woff2') format('woff2'); }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        background: #f5f4f0;
+        color: #202020;
+        font:
+          16px CanvasMono,
+          sans-serif;
+        text-align: center;
+        padding: 32px;
+      }
+      main {
+        max-width: 340px;
+      }
+      svg, .brand {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: 24px;
+        font-weight: 500;
+      }
+      p {
+        color: #686868;
+        line-height: 1.5;
+      }
+      a {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 12px 24px;
+        border: 1px solid #444;
+        color: #202020;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 4px;
+      }
+      #board {
+        display: none;
+      }
+      .has-board {
+        padding: 0;
+        display: block;
+      }
+      .has-board #board {
+        display: block;
+        position: fixed;
+        inset: 0 0 110px;
+        pointer-events: none;
+      }
+      .component-surface {
+        position: absolute;
+        inset: 0;
+      }
+      .component-frame {
+        border: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .has-board main {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: none;
+        background: #111;
+        padding: 10px;
+      }
+      .has-board main svg,
+      .has-board .brand,
+      .has-board h1 {
+        display: none;
+      }
+      .has-board p {
+        margin: 0;
+      }
+      .has-board a {
+        margin: 8px 0 0;
+        padding: 8px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="board"></div>
+    <main>
+      <img class="brand" src="/brand/canvas/mark.svg" alt="canvas" />
+      <h1>you’re offline</h1>
+      <p id="saved">
+        reconnect to open your canvas.
+      </p>
+      <a href="/">try again</a>
+    </main>
+    <script src="/offline.js"></script>
+  </body>
+</html>

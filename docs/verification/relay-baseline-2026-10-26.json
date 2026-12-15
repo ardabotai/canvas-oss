@@ -1,0 +1,1583 @@
+{
+  "scope": "synthetic loopback one publisher/one receiver per session; real HTTP payload forwarding, no media decoding/TLS/proxy/physical device",
+  "node": "v26.8.1",
+  "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+  "logicalCpus": 12,
+  "totalMemoryBytes": 67054247936,
+  "durationMs": 5000,
+  "cases": [
+    {
+      "connections": 1,
+      "slowReceiver": false,
+      "offeredMbps": 1,
+      "elapsedMs": 5303,
+      "cpuOneCorePercent": 0.6155006600037715,
+      "rssBefore": 71098368,
+      "rssAfter": 73588736,
+      "peakSampledRss": 73588736,
+      "eventLoopDelayMs": {
+        "mean": 10.049201155893536,
+        "p95": 10.575871,
+        "p99": 10.649599,
+        "max": 10.780671
+      },
+      "relay": null,
+      "peers": [
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        }
+      ]
+    },
+    {
+      "connections": 4,
+      "slowReceiver": false,
+      "offeredMbps": 4,
+      "elapsedMs": 5303,
+      "cpuOneCorePercent": 0.8558551763152933,
+      "rssBefore": 71573504,
+      "rssAfter": 76423168,
+      "peakSampledRss": 76423168,
+      "eventLoopDelayMs": {
+        "mean": 10.068319085714286,
+        "p95": 10.608639,
+        "p99": 10.706943,
+        "max": 11.083775
+      },
+      "relay": null,
+      "peers": [
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        }
+      ]
+    },
+    {
+      "connections": 8,
+      "slowReceiver": false,
+      "offeredMbps": 8,
+      "elapsedMs": 5301,
+      "cpuOneCorePercent": 0.9128843614412374,
+      "rssBefore": 73801728,
+      "rssAfter": 77340672,
+      "peakSampledRss": 77340672,
+      "eventLoopDelayMs": {
+        "mean": 10.075403215238094,
+        "p95": 10.665983,
+        "p99": 10.756095,
+        "max": 11.132927
+      },
+      "relay": null,
+      "peers": [
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        }
+      ]
+    },
+    {
+      "connections": 16,
+      "slowReceiver": false,
+      "offeredMbps": 16,
+      "elapsedMs": 5302,
+      "cpuOneCorePercent": 1.0905318747642399,
+      "rssBefore": 74248192,
+      "rssAfter": 82984960,
+      "peakSampledRss": 82984960,
+      "eventLoopDelayMs": {
+        "mean": 10.069634433460076,
+        "p95": 10.682367,
+        "p99": 10.870783,
+        "max": 11.116543
+      },
+      "relay": null,
+      "peers": [
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        }
+      ]
+    },
+    {
+      "connections": 64,
+      "slowReceiver": false,
+      "offeredMbps": 16,
+      "elapsedMs": 5301,
+      "cpuOneCorePercent": 1.299528390869647,
+      "rssBefore": 82427904,
+      "rssAfter": 89481216,
+      "peakSampledRss": 89481216,
+      "eventLoopDelayMs": {
+        "mean": 10.07914812952381,
+        "p95": 10.485759,
+        "p99": 10.936319,
+        "max": 11.141119
+      },
+      "relay": null,
+      "peers": [
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 2,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 2,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 2,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 155648,
+          "receivedBytes": 155648,
+          "sentFrames": 38,
+          "receivedFrames": 38,
+          "gaps": 0,
+          "errors": 0,
+          "last": 38,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 2,
+            "max": 2
+          }
+        }
+      ]
+    },
+    {
+      "connections": 4,
+      "slowReceiver": true,
+      "offeredMbps": 16,
+      "elapsedMs": 5300,
+      "cpuOneCorePercent": 1.2418679245283017,
+      "rssBefore": 71901184,
+      "rssAfter": 77799424,
+      "peakSampledRss": 77799424,
+      "eventLoopDelayMs": {
+        "mean": 10.117621231357552,
+        "p95": 10.657791,
+        "p99": 11.108351,
+        "max": 24.363007
+      },
+      "relay": null,
+      "peers": [
+        {
+          "slow": true,
+          "sentBytes": 6094848,
+          "receivedBytes": 0,
+          "sentFrames": 93,
+          "receivedFrames": 0,
+          "gaps": 0,
+          "errors": 1,
+          "last": 0,
+          "closed": true,
+          "latencyMs": {
+            "p50": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        {
+          "slow": false,
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 7
+          }
+        },
+        {
+          "slow": false,
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 7
+          }
+        },
+        {
+          "slow": false,
+          "sentBytes": 622592,
+          "receivedBytes": 622592,
+          "sentFrames": 152,
+          "receivedFrames": 152,
+          "gaps": 0,
+          "errors": 0,
+          "last": 152,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 7
+          }
+        }
+      ]
+    }
+  ]
+}

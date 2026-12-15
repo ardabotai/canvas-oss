@@ -1,0 +1,85 @@
+/* Native iPhone pages have their own typography and sizing, independent of TV units. */
+.app.phone-canvas{--body:16px;--label:11px;--title:30px;--inset:20px;font-size:16px}
+.phone-canvas .app-header,.phone-canvas .interaction-area{display:none}
+.app.phone-canvas .canvas{padding:0!important;overflow:hidden}
+.app.phone-canvas .view-panel{padding:20px;overflow:hidden;overscroll-behavior:none;container-type:size}
+.app.phone-canvas .view-panel>div{height:100%;min-height:0}
+.phone-canvas button{min-height:44px}
+.phone-canvas h1{font-size:clamp(24px,7vw,32px);line-height:1.15;overflow-wrap:anywhere}
+.phone-canvas .view-eyebrow{font-size:11px;margin:0;gap:8px}
+.phone-canvas .view-eyebrow .live-label{font-size:11px}
+.phone-canvas .sources{font-size:10px;margin:0;padding-top:6px;gap:4px 12px}
+.phone-canvas .sources button{min-height:32px}
+.phone-canvas .weather-view{display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.phone-canvas .weather-freshness{font-size:10px;margin:0;gap:4px;flex-wrap:wrap}
+.phone-canvas .weather-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,26cqw,120px);flex:1;min-height:0;gap:12px}
+.phone-canvas .weather-location-separator{display:none}
+.phone-canvas .weather-region{display:block;font-size:14px;font-weight:400;line-height:1.35;letter-spacing:0;color:var(--secondary);margin-top:5px}
+.app.phone-canvas .weather-art{width:100%;min-width:0;max-width:120px}
+.phone-canvas .weather-description{font-size:14px;margin-top:5px}
+.app.phone-canvas .temperature{font-size:clamp(48px,15cqh,92px);margin-top:8px;line-height:1}
+.phone-canvas .temperature small{font-size:17px;margin-bottom:10px}
+.phone-canvas .high-low{font-size:12px;margin-top:8px;gap:18px}
+.phone-canvas .forecast{flex:none;margin:0}
+.phone-canvas .temperature-graph{height:clamp(30px,12cqh,80px);margin-top:6px}
+.phone-canvas .forecast-times strong{font-size:13px}.phone-canvas .forecast-times span{font-size:10px}
+.phone-canvas .forecast-heading,.phone-canvas .forecast-heading span:last-child{font-size:10px}
+.phone-canvas .weather-details{flex:none;margin:0;gap:12px}
+.phone-canvas .weather-details>div{gap:3px}
+.phone-canvas .weather-details span,.phone-canvas .weather-details small{font-size:10px}
+.phone-canvas .weather-details strong{font-size:20px}
+.phone-canvas .observation-time{display:none} /* The timestamp remains in weather-freshness. */
+.phone-canvas .daily-forecast{flex:none}
+.phone-canvas .forecast-day{padding:4px 0;min-height:27px;gap:8px}
+.phone-canvas .forecast-day,.phone-canvas .forecast-day strong,.phone-canvas .day-description,.phone-canvas .day-rain{font-size:11px}
+.phone-canvas .forecast-day>span:first-child{width:40px}.phone-canvas .day-rain{width:32px}
+.phone-canvas .timer-view{gap:12px;justify-content:space-between}
+.app.phone-canvas .timer-view>h1{font-size:26px;text-align:center}
+.phone-canvas .timer-dial{flex:none;width:min(78cqw,calc(100cqh - 185px));max-height:none;margin:auto;aspect-ratio:1}
+.phone-canvas .timer-value strong{font-size:clamp(36px,15cqw,68px)}
+.phone-canvas .timer-value>span{font-size:10px}
+.phone-canvas .timer-actions{flex:none}.phone-canvas .timer-actions button{font-size:15px;padding:8px 24px}
+.phone-canvas .timer-note{font-size:11px;margin:0}
+.phone-document{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.phone-document-viewport{flex:1;min-height:0;overflow:hidden}
+.phone-document-flow{height:100%;column-width:100vw;column-count:1;column-gap:0;column-fill:auto;overflow:visible}
+.phone-document-flow>div{display:block;height:auto;min-height:0}
+.phone-document-flow p{overflow-wrap:anywhere;orphans:3;widows:3}
+.phone-document-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;flex:none}
+.phone-document-pages button{font-size:12px;color:var(--mint)}
+.phone-canvas .generic-view>p{font-size:17px;line-height:1.6;margin:16px 0}
+.phone-canvas .generic-view h1,.phone-canvas .search-view h1{margin-top:12px}
+.phone-canvas .result-list,.phone-canvas .saved-grid{display:block!important;margin-top:16px}
+.phone-canvas .result{display:block;padding:16px 0;break-inside:avoid}
+.phone-canvas .result-title{font-size:19px}.phone-canvas .result p,.phone-canvas .search-summary{font-size:15px}
+.phone-canvas .result-image{width:100%;height:110px;object-fit:cover}
+.phone-canvas .saved-card{width:100%;margin-bottom:12px;break-inside:avoid;padding:16px}
+.phone-canvas .saved-symbol{height:35px}
+@media(max-height:420px) and (min-aspect-ratio:1/1){
+ .app.phone-canvas .view-panel{padding:12px 20px}
+ .phone-canvas .weather-view{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px 24px}
+ .phone-canvas .weather-view>.view-eyebrow{grid-column:1;grid-row:1}
+ .phone-canvas .weather-freshness{grid-column:1;grid-row:2}
+ .phone-canvas .weather-top{grid-column:1;grid-row:3}
+ .phone-canvas .forecast,.phone-canvas .daily-forecast{grid-column:2;grid-row:1 / 4;align-self:center}
+ .phone-canvas .weather-details{grid-column:1;grid-row:4}
+ .phone-canvas .weather-view>.sources{grid-column:2;grid-row:4}
+ .phone-canvas .forecast-day{min-height:24px;padding:2px 0}
+ .phone-canvas .temperature{font-size:50px}
+ .phone-canvas .timer-view{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:6px 16px}
+ .phone-canvas .timer-view>.view-eyebrow{grid-column:1 / -1}
+ .phone-canvas .timer-dial{grid-column:1;grid-row:2 / 4;width:min(35cqw,calc(100cqh - 35px))}
+ .phone-canvas .timer-view>h1{grid-column:2;grid-row:2;align-self:start;font-size:22px}
+ .phone-canvas .timer-actions{grid-column:2;grid-row:2;align-self:end}
+ .phone-canvas .timer-note{grid-column:2;grid-row:3}
+ .phone-canvas .timer-value strong{font-size:42px}
+}
+
+.phone-canvas .timer-actions button,.phone-canvas .phone-document-pages button,.phone-canvas .saved-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:18px;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff12;padding:8px 16px}
+
+/* Backgrounds still fill the physical screen. Built-in content stays above the
+   conversation pull handle (44pt above the bottom safe-area boundary). Generated
+   components follow the equivalent spatial contract in their authoring prompt. */
+html[data-phone-safe-area] .app.phone-canvas .view-panel{padding-top:max(20px,var(--nova-safe-top));padding-right:max(20px,var(--nova-safe-right));padding-bottom:calc(var(--nova-safe-bottom) + 44px);padding-left:max(20px,var(--nova-safe-left))}
+
+html[data-phone-safe-area]{touch-action:none}

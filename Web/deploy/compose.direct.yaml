@@ -1,0 +1,17 @@
+# Add to compose.yaml for temporary direct HTTPS ingress, bypassing Cloudflare.
+# Keep the tunnel available until the DNS-only A record has propagated.
+services:
+  direct:
+    image: caddy:2.11.2-alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - "./Caddyfile.direct:/etc/caddy/Caddyfile:ro"
+      - "nova-direct-tls:/data"
+      - "nova-direct-config:/config"
+    mem_limit: 128m
+    restart: unless-stopped
+    networks: [control, outbound]
+
+volumes:
+  nova-direct-tls:
+  nova-direct-config:

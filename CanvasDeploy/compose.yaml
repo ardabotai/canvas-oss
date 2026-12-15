@@ -1,0 +1,68 @@
+name: canvas
+services:
+  canvas-connections:
+    image: canvas-connections:${CANVAS_RELEASE:-browser-mvp}
+    build:
+      context: ../Web/ConnectionService
+    environment:
+      NOVA_PUBLIC_ORIGIN: https://canvas.ardabot.ai
+      NOVA_CONTROL_SECRET: ${CANVAS_CONTROL_SECRET:?Set the private Canvas service secret}
+      NOVA_STATE_DIR: /var/lib/nova
+      NOVA_MAX_ROOMS: "128"
+      NOVA_MAX_OPERATIONS: "2000"
+    volumes: ["canvas-state:/var/lib/nova"]
+    mem_limit: 512m
+    restart: unless-stopped
+    networks: [control]
+  canvas-web:
+    image: canvas-web:${CANVAS_RELEASE:-browser-mvp}
+    build:
+      context: ..
+      dockerfile: Web/Dockerfile
+    environment:
+      NOVA_PUBLIC_ORIGIN: https://canvas.ardabot.ai
+      NOVA_CONTROL_URL: http://canvas-connections:4001
+      NOVA_CONTROL_SECRET: ${CANVAS_CONTROL_SECRET}
+      NOVA_CONNECTOR_STATE_PATH: /var/lib/nova-connectors/grants.json
+      NOVA_CAST_APP_ID: C7FCF205
+      NOVA_TRUST_PROXY: "1"
+      NOVA_PREVIEW_WORKER_URL: http://canvas-preview:4002
+      NOVA_REQUIRE_BROWSER_CHECK: "0"
+    volumes: ["canvas-connectors:/var/lib/nova-connectors"]
+    depends_on: [canvas-connections]
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    networks: [control, outbound, preview]
+  canvas-preview:
+    image: canvas-preview:${CANVAS_RELEASE:-browser-mvp}
+    build:
+      context: ..
+      dockerfile: Web/preview-worker/Dockerfile
+    networks: [preview]
+    read_only: true
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    shm_size: 128mb
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 128
+    restart: unless-stopped
+networks:
+  preview:
+    internal: true
+  control:
+    external: true
+    name: nova_control
+  outbound:
+    external: true
+    name: nova_outbound
+volumes:
+  canvas-state:
+  canvas-connectors:

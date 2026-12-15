@@ -1,0 +1,74 @@
+{
+	admin off
+}
+
+nova.ardabot.ai {
+	# HTTP validation also works through the existing tunnel during the cutover.
+	tls {
+		issuer acme {
+			disable_tlsalpn_challenge
+		}
+	}
+	@private path /internal /internal/*
+	handle @private {
+		respond 404
+	}
+	@display path /display/*
+	handle @display {
+		reverse_proxy display-relay:3050 {
+			header_up X-Nova-Client-IP {http.request.remote.host}
+			flush_interval -1
+		}
+	}
+	@socket path /control/socket
+	handle @socket {
+		reverse_proxy connections:4001
+	}
+	handle {
+		reverse_proxy web:3000 {
+			# Never accept a caller's forwarded IP as its rate-limit identity.
+			header_up X-Nova-Client-IP {http.request.remote.host}
+		}
+	}
+}
+
+# Dedicated device origin; canvas grants are never device credentials.
+devices.nova.ardabot.ai {
+	tls {
+		issuer acme {
+			disable_tlsalpn_challenge
+		}
+	}
+	reverse_proxy devices:3040 {
+		header_up X-Nova-Client-IP {http.request.remote.host}
+	}
+}
+
+# Canvas product. Nova remains a compatible legacy origin.
+canvas.ardabot.ai {
+    tls {
+        issuer acme {
+            disable_tlsalpn_challenge
+        }
+    }
+    @private path /internal /internal/*
+    handle @private {
+        respond 404
+    }
+    @display path /display/*
+    handle @display {
+        reverse_proxy display-relay:3050 {
+            header_up X-Nova-Client-IP {http.request.remote.host}
+            flush_interval -1
+        }
+    }
+    @socket path /control/socket
+    handle @socket {
+        reverse_proxy canvas-connections:4001
+    }
+    handle {
+        reverse_proxy canvas-web:3000 {
+            header_up X-Nova-Client-IP {http.request.remote.host}
+        }
+    }
+}

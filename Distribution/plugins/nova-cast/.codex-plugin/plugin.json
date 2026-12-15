@@ -1,0 +1,32 @@
+{
+  "name": "nova-cast",
+  "version": "0.1.0",
+  "description": "Canvas by ArdaBot gives your agent an interactive browser or TV screen.",
+  "author": {
+    "name": "ArdaBot"
+  },
+  "homepage": "https://canvas.ardabot.ai/agent",
+  "repository": "https://github.com/ardabotai/canvas-oss",
+  "keywords": [
+    "canvas",
+    "tv",
+    "screens",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Canvas Cast",
+    "shortDescription": "Use Canvas on your browser or TV.",
+    "longDescription": "Canvas gives your AI agent a programmable browser or TV screen. Build apps, display useful information, and interact with a screen made just for you. Supports compatible Google Cast displays through a local companion, plus paired browser canvases. By ArdaBot.",
+    "developerName": "ArdaBot",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Build a live dashboard to watch the SpaceX launch on my TV.",
+    "privacyPolicyURL": "https://canvas.ardabot.ai/privacy",
+    "termsOfServiceURL": "https://canvas.ardabot.ai/terms"
+  }
+}

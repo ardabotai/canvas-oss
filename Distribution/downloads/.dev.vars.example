@@ -1,0 +1,4 @@
+# Optional PostHog project token for local development.
+# Same value as: npx wrangler secret put POSTHOG_PROJECT_TOKEN
+# Do not commit the real token.
+POSTHOG_PROJECT_TOKEN=

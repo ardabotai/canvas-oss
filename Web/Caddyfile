@@ -1,0 +1,21 @@
+{
+	auto_https off
+	admin off
+}
+:8080 {
+	# Do not enable access logs: URLs or payloads from agents can be sensitive.
+	@socket path /control/socket
+	handle @socket {
+		reverse_proxy connections:4001
+	}
+	# Only the Node adapter can reach the service-authenticated private RPC.
+	@private path /internal/*
+	handle @private {
+		respond 404
+	}
+	handle {
+		reverse_proxy web:3000 {
+			header_up X-Nova-Client-IP {http.request.remote.host}
+		}
+	}
+}

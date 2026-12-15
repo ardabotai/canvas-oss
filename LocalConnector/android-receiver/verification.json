@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-22",
+  "device": "Skylight 150-CAL / D156 / RK3566 / Android 12",
+  "host": "render-host",
+  "transport": "pinned HTTPS; VP8 + Opus live WebM",
+  "app_version": "1.1-thin",
+  "apk_sha256": "652e7a185bcf4fdd9bd6a5488f90631937c8e2347185b6defb6c2890080a7639",
+  "apk_bytes": 5603822,
+  "checks": {
+    "qr_scanned_and_pinned_claim": true,
+    "agent_html_authored_on_host": true,
+    "private_browser_preview_inspected": true,
+    "publish_paint_receipt": true,
+    "full_1920x1080_viewport": true,
+    "hardware_vp8_decoder": true,
+    "five_tap_menu": true,
+    "disconnect_rotates_qr": true,
+    "old_agent_unauthorized": true,
+    "wrong_certificate_pin_rejected": true,
+    "auto_launch_and_stream_after_device_reboot": true,
+    "host_user_service_enabled": true
+  },
+  "playback_samples": [
+    {
+      "interval_ms": 10004,
+      "rendered_frames": 299,
+      "dropped_frames": 0
+    },
+    {
+      "interval_ms": 10002,
+      "rendered_frames": 300,
+      "dropped_frames": 0
+    },
+    {
+      "after_reboot": true,
+      "interval_ms": 10004,
+      "rendered_frames": 300,
+      "dropped_frames": 0
+    }
+  ],
+  "post_reboot_app_pss_kib": 50787,
+  "tests": {
+    "rust_passed": 156,
+    "capture_js_passed": 5,
+    "cargo_clippy": "passed; pre-existing warnings only",
+    "cargo_fmt": "passed",
+    "android_build": "passed"
+  },
+  "audio": {
+    "headless_audio_context_running": true,
+    "opus_decoder_initialized": true,
+    "previous_local_playback_physically_heard": true,
+    "live_stream_tone_hearing_confirmation": "confirmed by user",
+    "live_stream_tones_physically_heard": true,
+    "user_confirmation_date": "2026-10-23"
+  },
+  "limitations": [
+    "Experimental debug APK, not a release distribution",
+    "Host migration requires private receiver reprovisioning",
+    "Hosted isolated screenshot service unavailable; private browser preview used",
+    "Short physical validation, not an overnight stability test"
+  ]
+}

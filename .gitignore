@@ -1,0 +1,45 @@
+.build/
+.swiftpm/
+node_modules/
+dist/
+Canvas/dist/
+Canvas/test-results/
+Canvas/playwright-report/
+.env
+.env.*
+!.env.example
+.DS_Store
+reports/local/
+reports/sentry/
+*.xcuserstate
+
+__pycache__/
+Canvas/coverage/
+
+# Per-user Xcode state; the project and shared schemes are checked in.
+xcuserdata/
+
+# Local build/runtime and device provisioning state.
+**/target/
+**/.gradle/
+**/build/
+**/_build/
+**/deps/
+**/.nova-state/
+**/.nova-local/
+**/.wrangler/
+**/.dev.vars
+**/.dev.vars.*
+!**/.dev.vars.example
+**/runtime.env
+**/local.properties
+**/.state/
+**/secrets/
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+*.pfx
+# Public trust anchors required by the Cast transport (not private keys).
+!LocalConnector/cast-sink/vendor/chromiacast/src/control/*.pem

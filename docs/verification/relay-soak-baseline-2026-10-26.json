@@ -1,0 +1,2436 @@
+{
+  "scope": "synthetic loopback one publisher/one receiver per session; real HTTP payload forwarding, no media decoding/TLS/proxy/physical device",
+  "node": "v26.8.1",
+  "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+  "logicalCpus": 12,
+  "totalMemoryBytes": 67054247936,
+  "durationMs": 120000,
+  "soak": true,
+  "guards": {
+    "relayRssMiB": 256,
+    "clientRssMiB": 512,
+    "relayCpuOneCorePercent": 50,
+    "loadOneMinute": 9
+  },
+  "cases": [
+    {
+      "connections": 64,
+      "slowReceiver": false,
+      "offeredMbps": 16,
+      "elapsedMs": 120304,
+      "reconnectFirstPayloadMs": 7,
+      "samples": [
+        {
+          "elapsedMs": 1001,
+          "rss": 86376448,
+          "cpuOneCorePercent": 1.8740259740259742,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 2006,
+          "rss": 87425024,
+          "cpuOneCorePercent": 0.9414925373134329,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 3126,
+          "rss": 90308608,
+          "cpuOneCorePercent": 1.7752678571428573,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 4251,
+          "rss": 90308608,
+          "cpuOneCorePercent": 0.9119111111111111,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 5374,
+          "rss": 90832896,
+          "cpuOneCorePercent": 0.7119323241317899,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 6375,
+          "rss": 90832896,
+          "cpuOneCorePercent": 0.8593406593406593,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 7378,
+          "rss": 90832896,
+          "cpuOneCorePercent": 0.6440677966101694,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 8498,
+          "rss": 91947008,
+          "cpuOneCorePercent": 1.4207142857142858,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 9622,
+          "rss": 92078080,
+          "cpuOneCorePercent": 1.1972419928825622,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 10737,
+          "rss": 93126656,
+          "cpuOneCorePercent": 0.7641255605381165,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 11749,
+          "rss": 93126656,
+          "cpuOneCorePercent": 0.6284584980237153,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 12749,
+          "rss": 93126656,
+          "cpuOneCorePercent": 0.7031,
+          "loadOneMinute": 0.18
+        },
+        {
+          "elapsedMs": 13756,
+          "rss": 93913088,
+          "cpuOneCorePercent": 0.5900695134061569,
+          "loadOneMinute": 0.18
+        },
+        {
+          "elapsedMs": 14880,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.7267793594306049,
+          "loadOneMinute": 0.18
+        },
+        {
+          "elapsedMs": 15882,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.6552894211576846,
+          "loadOneMinute": 0.18
+        },
+        {
+          "elapsedMs": 17004,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.6339572192513369,
+          "loadOneMinute": 0.16
+        },
+        {
+          "elapsedMs": 18006,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.8947105788423153,
+          "loadOneMinute": 0.16
+        },
+        {
+          "elapsedMs": 19013,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.6852035749751737,
+          "loadOneMinute": 0.16
+        },
+        {
+          "elapsedMs": 20104,
+          "rss": 94175232,
+          "cpuOneCorePercent": 1.2140238313473877,
+          "loadOneMinute": 0.16
+        },
+        {
+          "elapsedMs": 21120,
+          "rss": 94175232,
+          "cpuOneCorePercent": 1.0557086614173228,
+          "loadOneMinute": 0.16
+        },
+        {
+          "elapsedMs": 22135,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.6502463054187192,
+          "loadOneMinute": 0.15
+        },
+        {
+          "elapsedMs": 23237,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.6805807622504537,
+          "loadOneMinute": 0.15
+        },
+        {
+          "elapsedMs": 24337,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.7671818181818182,
+          "loadOneMinute": 0.15
+        },
+        {
+          "elapsedMs": 25437,
+          "rss": 94175232,
+          "cpuOneCorePercent": 0.7323636363636363,
+          "loadOneMinute": 0.15
+        },
+        {
+          "elapsedMs": 26536,
+          "rss": 88690688,
+          "cpuOneCorePercent": 0.6383985441310281,
+          "loadOneMinute": 0.15
+        },
+        {
+          "elapsedMs": 27638,
+          "rss": 89346048,
+          "cpuOneCorePercent": 0.6098003629764065,
+          "loadOneMinute": 0.14
+        },
+        {
+          "elapsedMs": 28741,
+          "rss": 89505792,
+          "cpuOneCorePercent": 1.1654578422484134,
+          "loadOneMinute": 0.14
+        },
+        {
+          "elapsedMs": 29843,
+          "rss": 89505792,
+          "cpuOneCorePercent": 0.8140653357531761,
+          "loadOneMinute": 0.14
+        },
+        {
+          "elapsedMs": 30942,
+          "rss": 89505792,
+          "cpuOneCorePercent": 0.6212920837124659,
+          "loadOneMinute": 0.14
+        },
+        {
+          "elapsedMs": 32043,
+          "rss": 89505792,
+          "cpuOneCorePercent": 0.7059037238873751,
+          "loadOneMinute": 0.13
+        },
+        {
+          "elapsedMs": 33146,
+          "rss": 89899008,
+          "cpuOneCorePercent": 0.8994560290117861,
+          "loadOneMinute": 0.13
+        },
+        {
+          "elapsedMs": 34247,
+          "rss": 89993216,
+          "cpuOneCorePercent": 2.261307901907357,
+          "loadOneMinute": 0.13
+        },
+        {
+          "elapsedMs": 35345,
+          "rss": 90124288,
+          "cpuOneCorePercent": 0.5618397085610201,
+          "loadOneMinute": 0.13
+        },
+        {
+          "elapsedMs": 36447,
+          "rss": 90779648,
+          "cpuOneCorePercent": 0.708529945553539,
+          "loadOneMinute": 0.13
+        },
+        {
+          "elapsedMs": 37552,
+          "rss": 90779648,
+          "cpuOneCorePercent": 0.7571040723981901,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 38658,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.6716094032549729,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 39762,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.8622282608695652,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 40824,
+          "rss": 90075136,
+          "cpuOneCorePercent": 1.3357815442561205,
+          "loadOneMinute": 0.12
+        },
+        {
+          "elapsedMs": 41925,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.5747502270663033,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 43026,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.6830154405086285,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 44132,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.6133815551537071,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 45234,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.6803992740471869,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 46335,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.702724795640327,
+          "loadOneMinute": 0.11
+        },
+        {
+          "elapsedMs": 47438,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.6469628286491387,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 48546,
+          "rss": 90075136,
+          "cpuOneCorePercent": 0.6620938628158846,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 49655,
+          "rss": 90087424,
+          "cpuOneCorePercent": 0.9310189359783588,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 50763,
+          "rss": 90087424,
+          "cpuOneCorePercent": 0.7131768953068592,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 51867,
+          "rss": 90087424,
+          "cpuOneCorePercent": 0.5760869565217391,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 52973,
+          "rss": 90087424,
+          "cpuOneCorePercent": 0.6159132007233273,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 54086,
+          "rss": 90087424,
+          "cpuOneCorePercent": 0.7388140161725067,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 55193,
+          "rss": 90087424,
+          "cpuOneCorePercent": 0.6728997289972899,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 56298,
+          "rss": 90087424,
+          "cpuOneCorePercent": 0.8079638009049773,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 57406,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.8373646209386281,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 58514,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.7490974729241877,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 59622,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.6227436823104693,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 60673,
+          "rss": 89714688,
+          "cpuOneCorePercent": 1.387535680304472,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 61788,
+          "rss": 89714688,
+          "cpuOneCorePercent": 1.0339910313901346,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 62904,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.7160394265232974,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 64020,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.746326164874552,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 65133,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.6605570530098832,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 66250,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.7668755595344673,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 67368,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.6648479427549195,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 68487,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.7791778373547811,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 69600,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.653548966756514,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 70709,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.744995491433724,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 71830,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.5960749330954505,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 72944,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.690394973070018,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 74063,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.6641644325290438,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 75065,
+          "rss": 89714688,
+          "cpuOneCorePercent": 0.6787425149700599,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 76178,
+          "rss": 88944640,
+          "cpuOneCorePercent": 0.7684636118598382,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 77301,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.7791629563668744,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 78417,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.7510752688172042,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 79537,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.6558035714285714,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 80614,
+          "rss": 89600000,
+          "cpuOneCorePercent": 1.150510677808728,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 81614,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.7383,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 82736,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.7063279857397504,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 83858,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.6303921568627451,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 84977,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.6606791778373547,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 85980,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.6969092721834497,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 86985,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.6741293532338308,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 87989,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.7107569721115539,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 88989,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.588,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 89989,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.6058,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 90995,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.6296222664015905,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 92005,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.5640594059405941,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 93013,
+          "rss": 89600000,
+          "cpuOneCorePercent": 0.6481150793650793,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 94021,
+          "rss": 89862144,
+          "cpuOneCorePercent": 1.2925595238095238,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 95026,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6297512437810946,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 96045,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.7171736997055937,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 97055,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6297029702970297,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 98065,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.7477227722772277,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 99077,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.5592885375494071,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 100111,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6945841392649903,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 101169,
+          "rss": 89862144,
+          "cpuOneCorePercent": 1.0513232514177695,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 102271,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6553539019963702,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 103371,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6619090909090909,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 104472,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6622161671207992,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 105571,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6780709736123749,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 106672,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6562216167120799,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 107774,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.6262250453720508,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 108872,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.5561930783242259,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 109974,
+          "rss": 89862144,
+          "cpuOneCorePercent": 0.730399274047187,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 111076,
+          "rss": 88014848,
+          "cpuOneCorePercent": 2.3686932849364792,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 112180,
+          "rss": 89194496,
+          "cpuOneCorePercent": 1.2694746376811594,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 113284,
+          "rss": 89194496,
+          "cpuOneCorePercent": 0.8658514492753624,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 114385,
+          "rss": 89194496,
+          "cpuOneCorePercent": 0.6608537693006358,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 115489,
+          "rss": 89194496,
+          "cpuOneCorePercent": 0.8483695652173914,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 116592,
+          "rss": 89194496,
+          "cpuOneCorePercent": 0.8309156844968268,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 117698,
+          "rss": 89325568,
+          "cpuOneCorePercent": 0.6278481012658228,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 118804,
+          "rss": 89325568,
+          "cpuOneCorePercent": 0.7719710669077758,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 119907,
+          "rss": 89509888,
+          "cpuOneCorePercent": 1.0350861287398005,
+          "loadOneMinute": 0.03
+        }
+      ],
+      "cpuOneCorePercent": 0.8088924724032451,
+      "rssBefore": 82182144,
+      "rssAfter": 89509888,
+      "peakSampledRss": 94175232,
+      "eventLoopDelayMs": {
+        "mean": 10.110406938981342,
+        "p95": 10.821631,
+        "p99": 11.132927,
+        "max": 11.845631
+      },
+      "relay": null,
+      "peers": [
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 1875968,
+          "receivedBytes": 1875968,
+          "sentFrames": 458,
+          "receivedFrames": 458,
+          "gaps": 0,
+          "errors": 0,
+          "last": 458,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 3747840,
+          "receivedBytes": 3747840,
+          "sentFrames": 915,
+          "receivedFrames": 915,
+          "gaps": 0,
+          "errors": 0,
+          "last": 915,
+          "closed": true,
+          "latencyMs": {
+            "p50": 1,
+            "p95": 1,
+            "max": 2
+          }
+        },
+        {
+          "sentBytes": 1863680,
+          "receivedBytes": 1863680,
+          "sentFrames": 455,
+          "receivedFrames": 455,
+          "gaps": 0,
+          "errors": 0,
+          "last": 455,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        }
+      ]
+    },
+    {
+      "connections": 4,
+      "slowReceiver": true,
+      "offeredMbps": 16,
+      "elapsedMs": 120302,
+      "reconnectFirstPayloadMs": 5,
+      "samples": [
+        {
+          "elapsedMs": 1100,
+          "rss": 74760192,
+          "cpuOneCorePercent": 1.4811818181818182,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 2206,
+          "rss": 76333056,
+          "cpuOneCorePercent": 0.8757685352622061,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 3314,
+          "rss": 77119488,
+          "cpuOneCorePercent": 0.6708483754512635,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 4412,
+          "rss": 78168064,
+          "cpuOneCorePercent": 1.0723132969034608,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 5520,
+          "rss": 78430208,
+          "cpuOneCorePercent": 0.8231949458483755,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 6628,
+          "rss": 78430208,
+          "cpuOneCorePercent": 0.4244584837545126,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 7736,
+          "rss": 78561280,
+          "cpuOneCorePercent": 0.5261732851985559,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 8841,
+          "rss": 78561280,
+          "cpuOneCorePercent": 0.4982805429864253,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 9945,
+          "rss": 78692352,
+          "cpuOneCorePercent": 0.5615036231884059,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 11059,
+          "rss": 78692352,
+          "cpuOneCorePercent": 0.35215439856373426,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 12167,
+          "rss": 78692352,
+          "cpuOneCorePercent": 0.3706678700361011,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 13275,
+          "rss": 76693504,
+          "cpuOneCorePercent": 0.4568592057761733,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 14379,
+          "rss": 76693504,
+          "cpuOneCorePercent": 0.41856884057971017,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 15485,
+          "rss": 76693504,
+          "cpuOneCorePercent": 0.44936708860759494,
+          "loadOneMinute": 0.1
+        },
+        {
+          "elapsedMs": 16589,
+          "rss": 76693504,
+          "cpuOneCorePercent": 0.40108695652173915,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 17699,
+          "rss": 76693504,
+          "cpuOneCorePercent": 0.28684684684684686,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 18804,
+          "rss": 76693504,
+          "cpuOneCorePercent": 0.41556561085972854,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 19917,
+          "rss": 76693504,
+          "cpuOneCorePercent": 0.3431266846361186,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 21032,
+          "rss": 76693504,
+          "cpuOneCorePercent": 0.5968609865470852,
+          "loadOneMinute": 0.09
+        },
+        {
+          "elapsedMs": 22142,
+          "rss": 81498112,
+          "cpuOneCorePercent": 0.5707207207207207,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 23250,
+          "rss": 81629184,
+          "cpuOneCorePercent": 0.5433212996389891,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 24361,
+          "rss": 81629184,
+          "cpuOneCorePercent": 0.4271827182718272,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 25478,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.5874664279319607,
+          "loadOneMinute": 0.08
+        },
+        {
+          "elapsedMs": 26597,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.3774798927613941,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 27720,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.40427426536064115,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 28832,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.44999999999999996,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 29954,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.38707664884135473,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 31068,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.37800718132854577,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 32181,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.4309973045822102,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 33297,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.33879928315412183,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 34413,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.3871863799283154,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 35532,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.33458445040214474,
+          "loadOneMinute": 0.07
+        },
+        {
+          "elapsedMs": 36653,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.3929527207850134,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 37769,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.36836917562724014,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 38888,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.3314566577301162,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 39891,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.372382851445663,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 40894,
+          "rss": 81760256,
+          "cpuOneCorePercent": 0.46580259222333,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 41896,
+          "rss": 81891328,
+          "cpuOneCorePercent": 0.44321357285429136,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 42903,
+          "rss": 81891328,
+          "cpuOneCorePercent": 0.37666335650446875,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 44025,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.5954545454545455,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 45143,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.4745080500894454,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 46264,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.3794826048171276,
+          "loadOneMinute": 0.06
+        },
+        {
+          "elapsedMs": 47271,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.4296921549155909,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 48397,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.34520426287744227,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 49520,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.367586821015138,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 50521,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.41778221778221775,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 51530,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.3767096134786918,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 52536,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.329324055666004,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 53544,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.39712301587301585,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 54553,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.3730426164519326,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 55679,
+          "rss": 82423808,
+          "cpuOneCorePercent": 0.3781527531083481,
+          "loadOneMinute": 0.05
+        },
+        {
+          "elapsedMs": 56680,
+          "rss": 82685952,
+          "cpuOneCorePercent": 0.7387612387612388,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 57709,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.676773566569485,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 58807,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3040072859744991,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 59908,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4326067211625794,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 60997,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.5783287419651056,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 62093,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4261861313868613,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 63192,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4921747042766151,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 64290,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.5989981785063752,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 65389,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4548680618744313,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 66487,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.508287795992714,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 67584,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.36937101185050136,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 68686,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.402540834845735,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 69786,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.44218181818181823,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 70889,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.39945602901178606,
+          "loadOneMinute": 0.04
+        },
+        {
+          "elapsedMs": 71994,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.32687782805429866,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 73095,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3713896457765668,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 74194,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.39772520473157413,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 75296,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4152450090744102,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 76398,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.47123411978221413,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 77502,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.38378623188405797,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 78600,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3899817850637523,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 79705,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3657918552036199,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 80813,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4870036101083033,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 81920,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.39719963866305336,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 83025,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.38986425339366515,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 84127,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.43303085299455535,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 85237,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3681081081081081,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 86343,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4084086799276672,
+          "loadOneMinute": 0.03
+        },
+        {
+          "elapsedMs": 87448,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.37882352941176467,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 88556,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.33447653429602886,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 89661,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.39746606334841633,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 90771,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3691891891891892,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 91878,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.35483288166214993,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 92985,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4224932249322493,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 94098,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4779874213836478,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 95209,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.391989198919892,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 96321,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3081834532374101,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 97436,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.2871748878923767,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 98549,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3849056603773585,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 99660,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.28523852385238524,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 100777,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4433303491495076,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 101892,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.39201793721973094,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 103008,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3462365591397849,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 104120,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3172661870503597,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 105227,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.6165311653116531,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 106341,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3723518850987433,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 107461,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4498214285714286,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 108568,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4011743450767841,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 109686,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.4022361359570662,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 110805,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3726541554959785,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 111919,
+          "rss": 82632704,
+          "cpuOneCorePercent": 0.3375224416517056,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 113039,
+          "rss": 82763776,
+          "cpuOneCorePercent": 0.32732142857142854,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 114156,
+          "rss": 82763776,
+          "cpuOneCorePercent": 0.38200537153088626,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 115273,
+          "rss": 82763776,
+          "cpuOneCorePercent": 0.40796777081468216,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 116394,
+          "rss": 82763776,
+          "cpuOneCorePercent": 0.42586975914362174,
+          "loadOneMinute": 0.02
+        },
+        {
+          "elapsedMs": 117516,
+          "rss": 82763776,
+          "cpuOneCorePercent": 0.4079322638146168,
+          "loadOneMinute": 0.01
+        },
+        {
+          "elapsedMs": 118521,
+          "rss": 82763776,
+          "cpuOneCorePercent": 0.3409950248756219,
+          "loadOneMinute": 0.01
+        },
+        {
+          "elapsedMs": 119645,
+          "rss": 82763776,
+          "cpuOneCorePercent": 0.37348754448398575,
+          "loadOneMinute": 0.01
+        }
+      ],
+      "cpuOneCorePercent": 0.4429519043739921,
+      "rssBefore": 72138752,
+      "rssAfter": 82763776,
+      "peakSampledRss": 82763776,
+      "eventLoopDelayMs": {
+        "mean": 10.097933817510283,
+        "p95": 10.633215,
+        "p99": 11.141119,
+        "max": 11.730943
+      },
+      "relay": null,
+      "peers": [
+        {
+          "slow": true,
+          "sentBytes": 6225920,
+          "receivedBytes": 0,
+          "sentFrames": 95,
+          "receivedFrames": 0,
+          "gaps": 0,
+          "errors": 1,
+          "last": 0,
+          "closed": true,
+          "latencyMs": {
+            "p50": null,
+            "p95": null,
+            "max": null
+          }
+        },
+        {
+          "slow": false,
+          "sentBytes": 7503872,
+          "receivedBytes": 7503872,
+          "sentFrames": 1832,
+          "receivedFrames": 1832,
+          "gaps": 0,
+          "errors": 0,
+          "last": 1832,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "slow": false,
+          "sentBytes": 14999552,
+          "receivedBytes": 14999552,
+          "sentFrames": 3662,
+          "receivedFrames": 3662,
+          "gaps": 0,
+          "errors": 0,
+          "last": 3662,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "slow": false,
+          "sentBytes": 14999552,
+          "receivedBytes": 14999552,
+          "sentFrames": 3662,
+          "receivedFrames": 3662,
+          "gaps": 0,
+          "errors": 0,
+          "last": 3662,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        },
+        {
+          "slow": false,
+          "sentBytes": 7454720,
+          "receivedBytes": 7454720,
+          "sentFrames": 1820,
+          "receivedFrames": 1820,
+          "gaps": 0,
+          "errors": 0,
+          "last": 1820,
+          "closed": true,
+          "latencyMs": {
+            "p50": 0,
+            "p95": 1,
+            "max": 1
+          }
+        }
+      ]
+    }
+  ]
+}

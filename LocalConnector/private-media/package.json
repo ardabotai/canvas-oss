@@ -1,0 +1,9 @@
+{
+  "name": "canvas-private-control-pilot",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Optional controlled private-browser pilot runtime; no provider-account support",
+  "dependencies": { "playwright-core": "1.63.0" }
+}

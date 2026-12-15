@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Canvas owned tab capture",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "tabCapture", "tabs"],
+  "action": {
+    "default_title": "Canvas capture"
+  }
+}

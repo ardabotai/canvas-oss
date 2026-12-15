@@ -1,0 +1,20 @@
+[Unit]
+Description=Nova Skylight headless renderer and A/V transport
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=NOVA_LOCAL_STATE_DIR=%h/.local/state/nova-skylight
+Environment=NOVA_HOST_CHROME=/usr/bin/chromium
+ExecStart=%h/.local/lib/nova-cast-skylight/nova-cast receiver_serve
+ExecStop=%h/.local/lib/nova-cast-skylight/nova-cast receiver_stop
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=20
+UMask=0077
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=default.target

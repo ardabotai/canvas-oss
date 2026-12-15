@@ -1,0 +1,96 @@
+name: canvas-selfhost
+
+# Use an independent Compose project. Only the HTTPS edge publishes ports.
+x-origin: &origin https://${CANVAS_DOMAIN:?Run ./init.sh with your hostname}
+
+services:
+  edge:
+    image: caddy:2.11.2-alpine
+    restart: unless-stopped
+    environment:
+      CANVAS_DOMAIN: ${CANVAS_DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+      - config:/config
+    networks: [public, control, displays]
+    depends_on: [web, connections, relay]
+
+  web:
+    build:
+      context: ..
+      dockerfile: Web/Dockerfile
+      args:
+        NOVA_PUBLIC_ORIGIN: *origin
+    restart: unless-stopped
+    environment:
+      NOVA_PUBLIC_ORIGIN: *origin
+      NOVA_CONTROL_SECRET: ${NOVA_CONTROL_SECRET:?Run ./init.sh}
+      NOVA_CONTROL_URL: http://connections:4001
+      NOVA_CONNECTOR_STATE_PATH: /var/lib/nova-connectors/grants.json
+      NOVA_PREVIEW_WORKER_URL: http://preview:4002
+      NOVA_TRUST_PROXY: "1"
+    volumes: ["connectors:/var/lib/nova-connectors"]
+    networks: [public, control, previews]
+    depends_on: [connections, preview]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  connections:
+    build: ../Web/ConnectionService
+    restart: unless-stopped
+    environment:
+      NOVA_PUBLIC_ORIGIN: *origin
+      NOVA_CONTROL_SECRET: ${NOVA_CONTROL_SECRET:?Run ./init.sh}
+      NOVA_STATE_DIR: /var/lib/nova
+    volumes: ["sessions:/var/lib/nova"]
+    networks: [control]
+
+  preview:
+    build:
+      context: ..
+      dockerfile: Web/preview-worker/Dockerfile
+    restart: unless-stopped
+    networks: [previews]
+    read_only: true
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    shm_size: 128mb
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 128
+
+  relay:
+    build: ../DisplayRelay
+    restart: unless-stopped
+    environment:
+      NOVA_PUBLIC_ORIGIN: *origin
+      NOVA_DISPLAY_TRUST_PROXY: "true"
+      NOVA_DISPLAY_STATE_DIR: /var/lib/nova-display
+    volumes: ["devices:/var/lib/nova-display"]
+    networks: [displays]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+
+networks:
+  public: {}
+  control: {internal: true}
+  previews: {internal: true}
+  displays: {internal: true}
+
+volumes:
+  sessions: {}
+  connectors: {}
+  devices: {}
+  tls: {}
+  config: {}

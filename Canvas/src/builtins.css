@@ -1,0 +1,146 @@
+/* Presentation only: native actions, provider sessions and live data stay mounted.
+   Loaded before phone.css so the phone's spatial contract remains authoritative. */
+.app .view-panel {
+  --muted: var(--quiet);
+  background: var(--canvas-atmosphere);
+}
+.app .view-weather, .app .view-timer, .app .view-news, .app .view-answer { background:var(--bg); }
+.app h1 { letter-spacing: -.035em; font-weight: 550; text-wrap: balance; }
+.view-eyebrow { color: var(--mint); font-weight: 600; letter-spacing: .12em; }
+.view-eyebrow>svg { width: 1.1em; height: 1.1em; }
+.view-eyebrow .live-label { color: var(--secondary); font-weight: 450; }
+.weather-freshness { color: var(--quiet); }
+.weather-freshness>span:first-child { color: var(--secondary); }
+.weather-freshness.is-stale>span:first-child { color: var(--amber); }
+.weather-description { color: var(--secondary); }
+.app .temperature { font-weight: 300; letter-spacing: -.065em; text-shadow:none; }
+.high-low strong { color: var(--text); font-weight: 550; }
+.weather-art { filter: drop-shadow(0 16px 24px #00000020); }
+.forecast, .daily-forecast {
+  border: 1px solid var(--surface-border); border-radius: var(--surface-radius);
+  background: var(--surface); padding: clamp(14px, 2vw, 28px); box-shadow:none;
+}
+.forecast-heading { color: var(--secondary); }
+.forecast-times strong { color: var(--text); font-weight: 550; }
+.forecast-times span { color: var(--quiet); }
+.forecast-day:last-child { border-bottom: 0; }
+.forecast-day i { height: 5px; box-shadow:none; }
+.app .weather-details { gap: clamp(10px, 1.6vw, 24px); }
+.weather-details>div {
+  flex: 1; min-width: 0; padding: clamp(12px, 1.4vw, 22px);
+  background: var(--surface); border: 1px solid var(--surface-border);
+  border-radius: 20px; box-shadow:none;
+}
+.weather-details strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.sources { border-color: var(--surface-border); color: var(--quiet); }
+.sources button { min-height: 44px; border-radius: 10px; color: var(--secondary); }
+.source-dot { background: var(--mint); width: 4px; height: 4px; }
+
+/* Results use the same visual rhythm with a stronger editorial hierarchy. */
+.result-list { gap: 16px; }
+.result {
+  padding: clamp(16px, 2vw, 28px); gap: 20px; border: 1px solid var(--surface-border);
+  border-radius: var(--surface-radius); background: var(--surface); box-shadow:none;
+}
+[data-size="full"] .result-list { gap: clamp(16px, 2vw, 28px); }
+.result-title, .media-view .result-title { font-weight: 550; letter-spacing: -.02em; padding-top: 12px; }
+.result-title svg { opacity: 1; color: var(--mint); }
+.result-source { color: var(--secondary); }
+.result-index { font-variant-numeric: tabular-nums; font-weight: 600; }
+.result p, .search-summary { color: var(--secondary); }
+.result-image { border-radius: 14px; background: var(--panel); }
+.media-view .result { padding: 16px; }
+.media-view .result-image { height: 190px; }
+.text-action { min-height: 44px; font-weight: 550; }
+
+/* A quiet, dimensional timer with an unmistakable primary action. */
+.timer-dial {
+  border-radius: 50%; background: radial-gradient(circle at 40% 25%, #d8eee10c, #ffffff02 62%, transparent 63%);
+}
+.timer-track { stroke: #c5d2c320; stroke-width: 3; }
+.timer-progress { stroke-width: 5; filter: drop-shadow(0 0 8px #bfdbcb40); }
+.timer-value strong { font-weight: 300; letter-spacing: -.05em; }
+.timer-value>span { color: var(--secondary); }
+.timer-actions button {
+  min-height: 44px; border: 1px solid var(--surface-border); background: var(--surface-raised);
+  box-shadow:none; font-weight: 550;
+}
+.timer-actions .timer-primary { color: #14221b; background: var(--mint); border-color: transparent; box-shadow:none; }
+.timer-actions .timer-cancel { color: var(--secondary); }
+.timer-view[data-timer-state="paused"] .timer-progress { stroke: var(--amber); }
+.timer-view[data-timer-state="complete"] .timer-dial { box-shadow:none; }
+
+.saved-card {
+  border-color: var(--surface-border); border-radius: var(--surface-radius); background: var(--surface);
+  box-shadow:none; overflow: hidden;
+}
+.saved-symbol { height: 90px; align-items: flex-start; }
+.saved-symbol svg { padding: 12px; width: 54px; height: 54px; border-radius: 17px; background: #bfdbcb12; border: 1px solid #bfdbcb20; }
+.saved-card:nth-child(3n+2) .saved-symbol svg { color: var(--cyan); background: #a2c7ce12; }
+.saved-card:nth-child(3n+3) .saved-symbol svg { color: var(--amber); background: #d8c29b12; }
+.saved-card h2 { font-weight: 550; letter-spacing: -.02em; }
+.saved-card p { color: var(--secondary); }
+.saved-open { border-top: 1px solid var(--surface-border); padding-top: 16px; font-weight: 550; }
+.generic-view { max-width: 1000px; }
+.generic-view>p { max-width: 68ch; font-size: var(--body); line-height: 1.75; white-space: pre-wrap; }
+.empty-result { border-top: 1px solid var(--surface-border); margin-top: 28px; }
+.empty-result span { color: var(--secondary); max-width: 48ch; }
+.loading-orbit { width: 64px; height: 64px; border-width: 2px; box-shadow:none; }
+.view-error>svg { width: 44px; height: 44px; color: var(--amber); }
+.view-error .text-action { border: 1px solid var(--surface-border); padding: 10px 20px; border-radius: var(--control-radius); background: var(--surface); }
+
+/* The launch surface and native-observation control panels share the finish. */
+.canvas-home { background: var(--canvas-atmosphere); }
+.home-optic>div { border-color: #c0ddc826; }
+.home-optic>span { box-shadow:none; }
+.suggestions { gap: 12px; }
+.suggestions button { border: 1px solid var(--surface-border); border-radius: 18px; background: var(--surface); padding: 18px; min-height: 56px; }
+.spotify-sidebar, .video-sidebar { background: var(--canvas-atmosphere); border-left: 1px solid var(--surface-border); }
+.spotify-controls button, .spotify-options button, .spotify-library button, .spotify-volume button,
+.spotify-search button, .video-buttons button {
+  min-height: 44px; min-width: 44px; border: 1px solid var(--surface-border);
+  border-radius: 14px; background: var(--surface); box-shadow:none;
+}
+.spotify-controls .spotify-primary { background: #1ed760; color: #08130b; }
+.spotify-search input, .spotify-search select { min-height: 44px; border-radius: 12px; background: #00000020; border-color: var(--surface-border); }
+.spotify-progress progress { height: 6px; border-radius: 6px; overflow: hidden; }
+.spotify-now-playing { padding: 20px; border: 1px solid var(--surface-border); border-radius: 20px; background: var(--surface); }
+.spotify-results button, .video-queue button { min-height: 48px; }
+.video-volume input { min-height: 44px; }
+
+:where(.view-panel, .home) :is(button, input, select) { transition: background-color .18s, border-color .18s, box-shadow .18s, color .18s; }
+:where(.view-panel, .home) :is(button, input, select):focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+@media (hover:hover) {
+  .saved-card:hover, .result:focus-within, .suggestions button:hover { background: var(--surface-raised); border-color: #d9e8df45; }
+  .timer-actions .timer-primary:hover { background: #d5ebde; }
+  .sources button:hover, .text-action:hover { color: var(--text); }
+}
+:where(.view-panel, .home) button:active:not(:disabled) { filter: brightness(1.12); }
+
+/* Keep compact panels useful without consuming their limited vertical space. */
+[data-size="quarter"] .result { padding: 14px; }
+[data-size="quarter"] .saved-open { padding-top: 8px; margin-top: 12px; }
+.app.phone-canvas .forecast, .app.phone-canvas .daily-forecast { padding: 10px 12px; border-radius: 18px; }
+.app.phone-canvas .weather-details>div { padding: 10px; border-radius: 16px; }
+.app.phone-canvas .result { padding: 14px; margin-bottom: 12px; border-radius: 18px; }
+.app.phone-canvas .saved-symbol svg { width: 32px; height: 32px; padding: 6px; border-radius: 10px; }
+.app.phone-canvas .timer-actions .timer-primary { background: var(--mint); color: #14221b; }
+@media (max-height:700px) {
+  .app.phone-canvas .forecast, .app.phone-canvas .daily-forecast { padding: 6px 10px; }
+  .app.phone-canvas .weather-details>div { padding: 6px 8px; }
+}
+@media (max-height:500px) {
+  .app.phone-canvas .forecast, .app.phone-canvas .daily-forecast { padding: 3px 8px; }
+  .app.phone-canvas .weather-details>div { padding: 3px 6px; border-radius: 12px; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .app .view-panel, .canvas-home, .spotify-sidebar, .video-sidebar { background: var(--bg); }
+  .forecast, .daily-forecast, .weather-details>div, .result, .saved-card, .suggestions button, .spotify-now-playing { background: var(--panel); box-shadow:none; }
+}
+@media (prefers-contrast:more) {
+  .app .view-panel { --surface-border: #d9e8df80; --secondary: #dce4df; --quiet: #b9c8bf; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .app.phone-canvas .timer-actions button, .app.phone-canvas .phone-document-pages button,
+  .app.phone-canvas .saved-card { background: var(--panel); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

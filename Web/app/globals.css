@@ -1,0 +1,898 @@
+@import "../../Canvas/src/tokens.css";
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #080808;
+  color: #f2f2f2;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+button,
+a,
+input {
+  font: inherit;
+}
+button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+button:hover {
+  background: #ffffff0c;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 1px solid #aaa;
+  outline-offset: 4px;
+}
+.nova {
+  /* Chromecast Ultra is Chrome ~90: 100dvh is invalid, so keep vh/% fallbacks. */
+  height: 100%;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+}
+.connection-background {
+  position: absolute;
+  inset: 0 0 56px;
+  width: 100%;
+  height: calc(100% - 56px);
+  pointer-events: none;
+}
+.pairing-capture-alive::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  animation: pairing-capture-alive 4s linear infinite;
+}
+@keyframes pairing-capture-alive {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw - 6px));
+  }
+}
+.pairing {
+  --pair-padding-block: 20px;
+  --pair-padding-inline: 24px;
+  position: relative;
+  height: calc(100dvh - 56px - env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(var(--pair-padding-block), env(safe-area-inset-top))
+    max(var(--pair-padding-inline), env(safe-area-inset-right))
+    var(--pair-padding-block)
+    max(var(--pair-padding-inline), env(safe-area-inset-left));
+  gap: clamp(12px, 2dvh, 32px);
+}
+.pairing h1 {
+  font-size: clamp(22px, min(2.5vw, 3.8dvh), 76px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  max-width: 22em;
+  text-align: left;
+  margin: 0 0 4px;
+}
+.pair-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.3dvh, 24px);
+  max-width: 100%;
+  min-width: 0;
+}
+.pair-step {
+  display: grid;
+  grid-template-columns: 1.2em 1fr;
+  gap: 0.25em;
+}
+.pair-step-number {
+  color: #888;
+  font-variant-numeric: tabular-nums;
+}
+.pair-step > span:last-child {
+  text-wrap: pretty;
+}
+.pair-step a {
+  color: inherit;
+  text-decoration-color: #777;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.pair-step a:hover {
+  text-decoration-color: currentColor;
+}
+.qr {
+  display: block;
+  width: clamp(160px, 30dvh, 576px);
+  height: auto;
+  image-rendering: pixelated;
+  background: #fff;
+}
+.pair-link {
+  font:
+    clamp(11px, 0.75vw, 24px)/1.5 ui-monospace,
+    monospace;
+  color: #aaa;
+  text-decoration: none;
+  max-width: min(100%, 48em);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.pair-code {
+  font:
+    clamp(13px, 0.9vw, 30px)/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 0.04em;
+  color: #ddd;
+  text-align: center;
+  margin: 0;
+}
+.pair-countdown {
+  font-size: clamp(12px, 0.75vw, 24px);
+  color: #888;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.copy {
+  color: #999;
+  font-size: clamp(13px, 0.9vw, 28px);
+  min-height: 44px;
+}
+.pair-placeholder {
+  width: 288px;
+  height: 288px;
+  display: grid;
+  place-items: center;
+}
+.connected-empty {
+  /* Viewport-fixed so Ultra still centers when .nova's dvh height is ignored. */
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 28px 24px;
+  text-align: center;
+}
+.connected-empty h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.1vw, 38px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.connected-empty p {
+  margin: 16px 0 0;
+  color: #999;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding: 0 max(16px, env(safe-area-inset-left)) env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #080808;
+}
+.status {
+  font-size: 11px;
+  color: #737373;
+}
+.controls button {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+.control-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.controls .fullscreen-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaa;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.fullscreen-toggle kbd {
+  border: 1px solid #444;
+  padding: 2px 4px;
+  font:
+    10px ui-monospace,
+    monospace;
+}
+@media (hover: none) {
+  .fullscreen-toggle kbd {
+    display: none;
+  }
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+.canvas.concealed {
+  visibility: hidden;
+  pointer-events: none;
+}
+.component-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #080808;
+}
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #080808ed;
+  overflow: hidden;
+  pointer-events: all;
+  opacity: 1;
+  transition: opacity 200ms ease-out;
+}
+.loading.fading {
+  opacity: 0;
+  pointer-events: none;
+}
+.loading-message {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  text-align: center;
+}
+.loading-message p {
+  margin: 0;
+  color: #aaa;
+  font-size: clamp(16px, 2.5vw, 20px);
+  line-height: 1.4;
+}
+.loading pre {
+  position: absolute;
+  inset: 30px;
+  color: #fff;
+  opacity: 0.1;
+  font: 12px/1.7 monospace;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+.cube {
+  width: 54px;
+  height: 58px;
+  position: relative;
+}
+.cube.animated rect {
+  animation: pulse 1.6s infinite steps(4, end);
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* Dark overlays can sit inside the light pairing page. */
+.compact-menu,
+.notice,
+.overview {
+  color-scheme: dark;
+  color: var(--text);
+}
+.compact-menu {
+  position: fixed;
+  right: 16px;
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #151515;
+  border: 1px solid #333;
+  min-width: 180px;
+  padding: 6px;
+}
+.compact-menu button {
+  text-align: left;
+  font-size: 14px;
+}
+.notice {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  z-index: 30;
+  background: #202020;
+  border: 1px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 4px 12px;
+  max-height: 180px;
+  overflow: auto;
+}
+.overview {
+  position: fixed;
+  inset: 24px 24px calc(70px + env(safe-area-inset-bottom));
+  background: #101010;
+  border: 1px solid #333;
+  z-index: 40;
+  padding: 16px;
+  overflow: auto;
+}
+.overview header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.overview > button {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid #222;
+  padding: 20px 12px;
+}
+.overview small {
+  color: #777;
+  font-family: monospace;
+}
+.overview .focused {
+  background: #222;
+}
+@media (max-width: 500px) {
+  .pairing {
+    --pair-padding-block: 16px;
+    --pair-padding-inline: 16px;
+    gap: 16px;
+  }
+  .pairing h1 {
+    font-size: 18px;
+    max-width: 340px;
+    margin-bottom: 0;
+  }
+  .pair-link {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .overview {
+    inset: 12px 12px 72px;
+  }
+  .qr {
+    width: min(65vw, 29dvh);
+  }
+}
+@media (max-width: 500px) and (max-height: 650px) {
+  .pairing {
+    gap: 10px;
+    --pair-padding-block: 12px;
+  }
+  .pair-details {
+    gap: 6px;
+  }
+  .pair-code {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .qr {
+    width: min(52vw, 27dvh);
+  }
+}
+@media (max-width: 500px) and (max-height: 520px) {
+  .pairing {
+    --pair-padding-block: 8px;
+    gap: 8px;
+  }
+  .qr {
+    width: 25dvh;
+  }
+  .pair-details {
+    gap: 4px;
+  }
+}
+@media (min-width: 501px) and (max-height: 600px) {
+  .pairing-ready {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 48px);
+    --pair-padding-block: 12px;
+    --pair-padding-inline: 20px;
+  }
+  .pairing h1 {
+    font-size: clamp(18px, 2.5vw, 28px);
+    margin: 0;
+  }
+}
+@media (min-width: 501px) and (max-height: 600px),
+  (max-width: 500px) and (max-height: 650px) {
+  .pair-details {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .qr {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: min(40dvh, 22vw, 200px);
+  }
+  .pair-link {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 11px;
+    align-self: end;
+  }
+  .copy {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 13px;
+    padding: 6px;
+    align-self: start;
+  }
+  .pair-code {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .pair-countdown {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+@media (max-width: 500px) and (max-height: 650px) {
+  .pair-details {
+    width: 100%;
+  }
+  .qr {
+    width: min(38vw, 27dvh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    transition: none;
+  }
+  .cube.animated rect {
+    animation: none;
+  }
+}
+
+.cast-inline {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.cast-inline:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.cast-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.cast-screen section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  max-width: 720px;
+  width: 100%;
+}
+.cast-screen h1 {
+  font-size: clamp(24px, 3vw, 48px);
+}
+.cast-screen .pair-link {
+  overflow-wrap: anywhere;
+}
+
+/* Controls overlay a full-size frame; revealing them never resizes the artwork.
+   The edge lives outside the sandbox so generated code cannot hide it. */
+.controls-dock {
+  position: fixed;
+  inset: auto 0 0;
+  height: calc(52px + env(safe-area-inset-bottom));
+  z-index: 20;
+  pointer-events: none;
+}
+.controls-dock .controls {
+  pointer-events: auto;
+}
+.controls .collapse-pair {
+  font: 13px CanvasMono, monospace;
+  letter-spacing: normal;
+}
+.screen-corner {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 120ms ease-out, visibility 0s 120ms;
+  --inset: clamp(12px, 1.6vmin, 32px);
+  position: fixed;
+  z-index: 16;
+  right: max(var(--inset), env(safe-area-inset-right));
+  bottom: calc(var(--inset) + env(safe-area-inset-bottom));
+  font: clamp(12px, 1.45vmin, 22px)/1.25 CanvasMono, monospace;
+  box-shadow: 0 2px 12px #0002;
+}
+.nova[data-corner-idle] .screen-corner {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 240ms ease-in;
+}
+.nova:not([data-corner-idle]) .screen-corner {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova .screen-corner,
+  .nova[data-corner-idle] .screen-corner {
+    transition: none;
+  }
+}
+.nova:has(.screen-corner) .offline-status {
+  top: 0;
+  bottom: auto;
+}
+.controls-dock:not(.collapsible) + .screen-corner,
+.controls-dock.revealed + .screen-corner,
+.controls-dock:focus-within + .screen-corner {
+  bottom: calc(52px + var(--inset) + env(safe-area-inset-bottom));
+}
+.corner-agent {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.55em 0.95em;
+  border: 1px solid #ffffff42;
+  border-radius: 2em;
+  background: #151515f2;
+  color: white;
+  pointer-events: none;
+}
+.corner-agent::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.corner-agent span:first-child {
+  text-transform: lowercase;
+  max-width: min(16em, 40vw);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.corner-agent span:last-child {
+  color: #bbb;
+}
+.corner-pair,
+.corner-pair:hover {
+  width: max-content;
+  font-size: clamp(11px, 0.62vw, 23px);
+  padding: 3px 3px 0.65em;
+  border-radius: 0.8em;
+  background: white;
+  color: #151515;
+}
+.corner-pair img {
+  display: block;
+  /* 96px minimum card with 3px padding per side. */
+  width: clamp(90px, calc(5vw - 6px), 186px);
+  image-rendering: pixelated;
+  margin-bottom: 0.2em;
+}
+.controls-dock.collapsible .controls {
+  opacity: 0;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition:
+    transform 180ms ease-out,
+    opacity 180ms ease-out;
+}
+.controls-dock.collapsible.revealed .controls,
+.controls-dock.collapsible:has(:focus-visible) .controls {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.controls-edge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  pointer-events: auto;
+  background: transparent;
+}
+.controls-edge:hover {
+  background: transparent;
+}
+@media (hover: none) {
+  .controls-edge {
+    left: 50%;
+    right: auto;
+    width: 88px;
+    height: calc(28px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: grid;
+    place-items: start center;
+    padding-top: 12px;
+  }
+  .controls-edge span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffffff80;
+    box-shadow: 0 0 2px #000;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls-dock.collapsible .controls {
+    transition: none;
+  }
+}
+
+.draft-preview {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #080808;
+}
+.preview-toolbar {
+  height: 72px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 17px;
+  border-bottom: 1px solid #333;
+  overflow: hidden;
+}
+.preview-toolbar small {
+  color: #aaa;
+  font-size: 11px;
+}
+.preview-stage {
+  position: absolute;
+  top: 72px;
+  left: 0;
+  transform-origin: top left;
+}
+.preview-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.preview-wait {
+  position: absolute;
+  inset: 72px 0 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.preview-error {
+  position: absolute;
+  top: 80px;
+  left: 16px;
+  right: 16px;
+  padding: 16px;
+  background: #151515;
+  color: #eee;
+}
+
+.component-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Outer Cast/TV chrome: hide the pointer after idle, and cover the
+   sandboxed frame so a native iframe title cannot stick near the cursor.
+   Generated components cannot inject pointer events into this layer. */
+.nova.display-idle,
+.nova.display-idle * {
+  cursor: none !important;
+}
+.display-idle-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  cursor: none;
+}
+.media-slot {
+  position: absolute;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.offline-status{position:fixed;bottom:0;left:0;right:0;padding:10px 18px;background:#171717;color:#eee;z-index:15;text-align:center;font:16px system-ui;pointer-events:none}
+
+/* canvas identity: only brand chrome; authored canvases keep their own typography. */
+@font-face { font-family: CanvasMono; src:url('/brand/canvas/fonts/FragmentMono.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+.canvas-home { --ink:#202020; --paper:#f5f4f0; --muted:#686868; position:relative; isolation:isolate; width:100%; min-height:100%; height:100dvh; overflow:auto; color:var(--ink); background:var(--paper); color-scheme:light; font:20px/1.5 CanvasMono,monospace; }
+.canvas-home::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url('/brand/canvas/paper.svg'); opacity:.24; }
+.canvas-home a { color:inherit; text-decoration:none; }
+.canvas-home a:focus-visible,.canvas-home summary:focus-visible { outline:1px solid currentColor; outline-offset:8px; }
+.canvas-blank { display:grid; place-items:center; }
+.canvas-invitation { text-align:center; transform:translateY(-5vh); }
+.canvas-invitation h1 { margin:0 0 54px; font:inherit; }
+.canvas-invitation img { display:block; margin:auto; width:170px; height:44px; }
+.canvas-question { display:inline-flex; align-items:center; min-height:44px; padding:8px; font-size:18px; letter-spacing:0; }
+.canvas-question:hover { text-decoration:underline; text-underline-offset:6px; }
+.canvas-edge { position:absolute; inset:auto 28px 22px; display:flex; align-items:end; justify-content:space-between; font-size:16px; color:#525252; }
+.canvas-edge summary { cursor:pointer; list-style:none; min-height:44px; display:flex; align-items:center; }
+.canvas-edge summary::-webkit-details-marker { display:none; }
+.canvas-edge nav { display:flex; flex-direction:column; gap:18px; padding:8px 0 18px; }
+.canvas-edge nav a { min-height:30px; }
+.canvas-cursor { width:7px; height:7px; background:var(--ink); margin-bottom:18px; }
+.canvas-setup { padding:clamp(28px,6vw,90px); }
+.canvas-setup>section { max-width:490px; margin:12vh auto; }
+.canvas-setup h1 { font:inherit; margin:0 0 48px; }
+.canvas-setup ol { padding-left:23px; margin:0 0 48px; }
+.canvas-setup li { margin:0 0 24px; padding-left:8px; }
+.canvas-setup section>a { text-decoration:underline; text-underline-offset:6px; display:inline-flex; align-items:center; min-height:44px; }
+.canvas-note { font-size:16px; color:var(--muted); margin:8px 0 48px; }
+.canvas-home details { font-size:16px; }
+.canvas-setup summary { cursor:pointer; min-height:44px; }
+.canvas-setup details p { color:var(--muted); }
+.pairing { background:#f5f4f0; color:#202020; font-family:CanvasMono,monospace; }
+.pairing h1 { font-family:CanvasMono,monospace; font-weight:400; text-transform:lowercase; }
+.pairing .copy,.pairing button,.pair-countdown { font-family:CanvasMono,monospace; text-transform:lowercase; }
+.pair-code,.pair-link { text-transform:none; }
+@media(max-width:620px) { .canvas-edge { inset:auto 20px 16px; } .canvas-invitation { transform:translateY(-3vh); } .canvas-setup>section { margin:9vh auto; } }
+@media(prefers-reduced-motion:reduce) { .canvas-home * { animation:none!important; transition:none!important; } }
+
+.pairing .pair-code { color:#202020; }
+.pairing .pair-link { color:#686868; }
+.pairing h1 { font-size:clamp(20px,2.4vw,32px); letter-spacing:0; }
+.controls button { text-transform:lowercase; }
+
+.canvas-particles { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1; }
+
+.canvas-blank { touch-action:none; }
+.canvas-blank { user-select:none; -webkit-user-select:none; }
+.canvas-invitation img { -webkit-user-drag:none; }
+
+/* The browser is the screen; pairing is the quiet idle view, never a landing-page detour. */
+.canvas-browser-pair .pairing { overflow:auto; gap:16px; padding:36px 24px; }
+.canvas-browser-pair .pair-brand { margin:0; line-height:1; }
+.pair-brand img { display:block; width:170px; height:44px; }
+.pair-invitation { margin:0 0 10px; font:18px/1.5 CanvasMono,monospace; }
+.canvas-browser-pair .qr { width:clamp(160px,28dvh,256px); }
+.pair-instruction { max-width:32em; text-align:center; font:16px/1.6 CanvasMono,monospace; margin:10px 0 0; }
+.pair-more { text-align:center; max-width:min(90vw,540px); font:14px/1.6 CanvasMono,monospace; }
+.pair-more summary { min-height:44px; cursor:pointer; color:#686868; }
+.pair-more[open] { display:flex; flex-direction:column; gap:12px; }
+.pair-more .pair-link { display:block; margin:12px 0; }
+.pair-extra { margin:12px 0; text-transform:lowercase; }
+.canvas-browser-pair .controls { color:#202020; background:#f5f4f0; }
+.connected-empty { background:#f5f4f0; color:#202020; font-family:CanvasMono,monospace; }
+.canvas-setup h2 { font:inherit; margin:48px 0 20px; }
+.canvas-setup .canvas-setup-open { text-decoration:underline; text-underline-offset:6px; }
+@media(max-height:650px) { .canvas-browser-pair .pairing { justify-content:flex-start; padding-block:20px; gap:10px; } .pair-invitation { margin-bottom:0; } }
+.canvas-browser-pair .pairing { background:transparent; }
+.canvas-browser-pair .pairing { user-select:none; -webkit-user-select:none; }
+.canvas-browser-pair .pair-link { user-select:text; -webkit-user-select:text; }
+.canvas-browser-pair .pairing img { -webkit-user-drag:none; }
+
+/* The short path fits on the first screen. Long codes expand below it. */
+.canvas-browser-pair .pairing { justify-content:safe center; text-align:center; gap:12px; padding:24px 16px }
+.canvas-browser-pair .pair-invitation {font-size:clamp(16px,2.2vh,30px); max-width:32em; text-wrap:balance}
+.canvas-browser-pair .pair-details { display:flex;flex-direction:column;gap:10px;max-width:min(100%,640px) }
+.canvas-browser-pair .pair-instruction {font-size:clamp(15px,1.9vh,24px); text-wrap:balance; margin:4px 0}
+.canvas-browser-pair .qr {width:clamp(156px,29dvh,440px)}
+.canvas-browser-pair .copy,.render-host button {align-self:center;font-size:16px;background:#202020;color:#fff;border-radius:8px;padding:12px 24px}
+.canvas-browser-pair .copy:hover,.render-host button:hover {background:#414141}
+.canvas-browser-pair .pair-more {width:min(100%,480px);overflow-wrap:anywhere}
+.pair-more summary {padding:10px 4px}
+.pair-more[open] {display:block}
+.pair-more .pair-link {font:14px/1.5 CanvasMono,monospace;color:#464646}
+.canvas-browser-pair .pair-link {width:100%}
+.canvas-browser-pair .controls button,.canvas-browser-pair .status,.connected-empty p,.connected-empty .ideas {color:#565656}
+.connected-empty .ideas {max-width:36em;font-size:14px;line-height:1.7;margin-top:16px;text-wrap:balance}
+.compact-menu {max-height:calc(100dvh - 90px);overflow:auto}
+.render-video {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080808}
+.render-panel,.render-host {font:16px/1.5 CanvasMono,monospace;color:#202020;background:#f5f4f0;color-scheme:light}
+.render-host {height:100%;overflow:auto;display:grid;align-items:safe center;justify-items:center;text-align:center;padding:24px}
+.render-host>div {max-width:440px}
+.render-host h1,.render-panel h2 {font-size:22px;font-weight:400;margin:0}
+.render-host h1 {margin-top:36px}
+.render-host strong {font-size:38px;letter-spacing:.15em}
+.render-panel {position:fixed;right:16px;bottom:68px;width:min(400px,100vw - 32px);max-height:calc(100dvh - 90px);overflow:auto;z-index:45;border-radius:12px;padding:20px;box-shadow:0 12px 50px #0004;border:1px solid #ccc}
+.render-title {display:flex;align-items:center;justify-content:space-between}
+.render-panel p,.render-panel label {font-size:15px}
+.render-panel button,.render-panel input {display:block;width:100%;border:1px solid #989898;text-align:left;padding:12px;border-radius:6px;margin:10px 0}
+.render-panel button:hover,.render-panel button[aria-pressed=true] {background:#e3e2de;border-color:#202020}
+.render-panel button[aria-pressed=true]::before {content:"✓ "}
+.render-panel small {display:block;color:#535353;font-size:13px}
+.render-panel .render-title button {font-size:24px;border:0;padding:0;width:44px;text-align:center;margin:0}
+.render-panel :focus-visible,.render-host button:focus-visible,.canvas-browser-pair .copy:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.render-host button:focus-visible,.canvas-browser-pair .copy:focus-visible {outline-color:#202020}
+@media(max-height:650px){
+ .canvas-browser-pair .pairing {padding:8px 12px;gap:6px}
+ .canvas-browser-pair .pair-details {gap:4px}
+ .canvas-browser-pair .pair-invitation,.canvas-browser-pair .pair-instruction {font-size:14px;line-height:1.4;margin:0}
+ .canvas-browser-pair .pair-brand img {width:128px;height:auto}
+ .canvas-browser-pair .qr {width:clamp(128px,26dvh,170px)}
+}
+@media(min-width:501px) and (max-height:600px){
+ .canvas-browser-pair .pairing-ready {grid-template-rows:auto auto;justify-items:center;align-content:safe center}
+ .canvas-browser-pair .pair-brand {align-self:end}
+ .canvas-browser-pair .pair-invitation {grid-column:1;grid-row:2;align-self:start;max-width:20em}
+ .canvas-browser-pair .pair-details {grid-column:2;grid-row:1/3}
+ .canvas-browser-pair .qr {width:clamp(96px,30dvh,200px)}
+ .canvas-browser-pair .copy {padding:8px 20px}
+ /* 14px puts the two-line instruction within a few px of wrapping to three
+    in this column; any font-metric difference then pushes the menu off-screen. */
+ .canvas-browser-pair .pair-instruction {font-size:13px}
+ .canvas-browser-pair .pair-more summary {font-size:13px}
+}
+
+/* Chrome stops delivering fresh frames for an unchanged tab. Keep a small
+   status dot moving so still dashboards do not trip the playback watchdog. */
+.render-pulse {position:fixed;top:0;left:0;width:6px;height:6px;background:#fff;pointer-events:none;animation:render-pulse 1s linear infinite alternate}
+@keyframes render-pulse {from{opacity:.12} to{opacity:.56}}

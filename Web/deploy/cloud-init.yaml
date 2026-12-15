@@ -1,0 +1,27 @@
+#cloud-config
+# Portable Ubuntu host for the Nova Compose deployment. No application secrets.
+package_update: true
+packages:
+  - docker.io
+  - docker-buildx
+  - docker-compose-v2
+  - ca-certificates
+  - curl
+  - unattended-upgrades
+ssh_pwauth: false
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-nova.conf
+    permissions: '0644'
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin prohibit-password
+  - path: /etc/docker/daemon.json
+    permissions: '0644'
+    content: |
+      {"log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"}}
+runcmd:
+  - [systemctl, enable, --now, docker]
+  - [systemctl, restart, ssh]
+  - [install, -d, -m, '0700', /opt/nova, /opt/nova/secrets]
+  - [sh, -c, 'test -f /swapfile || (fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo "/swapfile none swap sw 0 0" >> /etc/fstab)']

@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-23",
+  "device": "Skylight 150-CAL / D156 / RK3566 / Android 12",
+  "host": "render-host",
+  "origin": "https://nova.ardabot.ai",
+  "transport": "outbound HTTPS cloud relay; VP8 + Opus live WebM",
+  "app_version": "1.2-cloud",
+  "apk_sha256": "51fc09e28b6ca8b6d720d0d1f97f97b54727d3a01b05f2b2c3b160346428d180",
+  "apk_bytes": 5616835,
+  "checks": {
+    "photo_pairing_via_cli": true,
+    "private_preview_inspected": true,
+    "publish_paint_receipt": true,
+    "audio_physically_confirmed_by_user": true,
+    "old_lan_service_disabled": true,
+    "old_lan_firewall_rule_removed": true,
+    "offline_disconnect_persisted_across_app_restart": true,
+    "recovery_revoked_old_agent": true,
+    "new_qr_claimed": true,
+    "relay_restart_preserved_source_generation": true,
+    "automatic_cloud_stream_after_device_reboot": true,
+    "official_chrome_download_and_capture": true,
+    "linux_user_service_enabled": true,
+    "public_installer_checksum_verified": true,
+    "two_simultaneous_screen_profiles_independent": true,
+    "external_source_browser_navigate_inspect_fill_click": true,
+    "return_to_canvas_restores_agent_binding": true,
+    "cli_file_draft_private_preview_publish": true,
+    "cli_script_live_page_control": true,
+    "published_skill_requires_automatic_updates": true
+  },
+  "playback_samples": [
+    {
+      "after_reboot": true,
+      "interval_ms": 10002,
+      "rendered_frames": 300,
+      "dropped_frames": 0
+    },
+    {
+      "after_reboot": true,
+      "interval_ms": 10003,
+      "rendered_frames": 299,
+      "dropped_frames": 0
+    },
+    {
+      "after_reboot": true,
+      "interval_ms": 10001,
+      "rendered_frames": 300,
+      "dropped_frames": 0
+    }
+  ],
+  "limits": [
+    "Physical tests used public cloud routing from one household network; separate-network field testing remains.",
+    "Linux x64 qualified end to end; macOS arm64 build and command smoke only.",
+    "macOS uses a background supervisor without reboot startup registration.",
+    "Debug APK signing; release distribution pipeline not configured.",
+    "Long-running soak and multi-display load testing remain."
+  ],
+  "screen_name": "test-display"
+}

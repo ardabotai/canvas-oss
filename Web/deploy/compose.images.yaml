@@ -1,0 +1,10 @@
+# Run CI-built images instead of building on the host. Used by nova-update.sh;
+# keep the image names in sync with image_ref() there and deploy-web.yml.
+# The preview worker's image lives in compose.preview-images.yaml so this file
+# never defines a bare, unhardened preview service.
+# `build:` stays in compose.yaml for the manual path; `up --no-build` never builds.
+services:
+  connections:
+    image: ${NOVA_IMAGE_REGISTRY:-ghcr.io/ardabotai}/nova-connections:${NOVA_IMAGE_TAG:-production}
+  web:
+    image: ${NOVA_IMAGE_REGISTRY:-ghcr.io/ardabotai}/nova-web:${NOVA_IMAGE_TAG:-production}

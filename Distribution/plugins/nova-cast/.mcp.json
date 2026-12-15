@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nova-cast": {
+      "type": "http",
+      "url": "https://canvas.ardabot.ai/mcp"
+    }
+  }
+}

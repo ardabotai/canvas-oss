@@ -1,0 +1,74 @@
+{
+  "updatedAt": "2026-10-23T21:19:07.097125+00:00",
+  "product": "Canvas",
+  "publicOrigin": "https://canvas.ardabot.ai",
+  "brandAssets": "Design/canvas",
+  "identity": {
+    "name": "canvas",
+    "invitation": "what shall we make?",
+    "colors": {
+      "ink": "#202020",
+      "paper": "#f5f4f0",
+      "muted": "#686868",
+      "line": "#d9d8d4"
+    },
+    "type": {
+      "brand": "Fragment Mono",
+      "license": "SIL Open Font License 1.1"
+    },
+    "principles": [
+      "all lowercase",
+      "as few words as possible",
+      "leave room",
+      "small, deliberate details",
+      "instructions appear when needed"
+    ],
+    "motion": "a few pixels quietly taking shape; respect reduced motion",
+    "scope": "brand chrome only; never transform user-authored content, code, names, URLs or pairing credentials"
+  },
+  "validation": {
+    "webTests": {
+      "passed": 195,
+      "skipped": 1
+    },
+    "webProductionBuild": "pass",
+    "rustTests": 165,
+    "rustClippy": "pass with existing allowances",
+    "androidBuild": "pass",
+    "relayTests": 7,
+    "desktopVisualReview": "pass",
+    "mobileVisualReview": "pass at 390x844",
+    "brandRevision": {
+      "webProductionBuild": "pass",
+      "androidBuild": "pass",
+      "targetedWebTests": 8,
+      "desktopVisualReview": "pass",
+      "motion": "seven visible 3\u20135px gray particles; slow drift capped at 30 fps; reduced-motion and hidden-tab handling",
+      "dragInteraction": "mouse drag verified; links remain usable; touch handler implemented for web and Android",
+      "publicAssets": "homepage, health, setup, social card, manifest, brand kit, APK and agent instructions return 200",
+      "font": "Fragment Mono self-hosted; live setup visual review passed"
+    },
+    "pwa": {
+      "manifest": "standalone; root start URL",
+      "appleStandaloneMetadata": true,
+      "serviceWorker": "nova-offline-v3; no API caching",
+      "browserQr": "visible on root",
+      "agentFlow": "claim \u2192 private preview \u2192 publish paint \u2192 live updates verified",
+      "disconnect": "old grant revoked; fresh QR appears automatically",
+      "nativeMedianFps": 30.1,
+      "nativeMotion": "confirmed from consecutive device captures",
+      "physicalPwaInstall": "not performed on ios/android",
+      "nativeCountdown": "1.9: single expiry-aligned handler; six consecutive visible transitions at 1.0s intervals in a physical screen recording sampled at 10fps"
+    }
+  },
+  "deployment": {
+    "canvasWeb": "minimal lowercase identity deployed; healthy",
+    "connections": "separate Canvas service; existing Nova unchanged",
+    "caddyRoute": "validated and loaded",
+    "dns": "canvas A record active, DNS-only; public HTTPS verified",
+    "cloudflareEvidence": "existing dashboard session used to create the requested record",
+    "relayCliReceiver": "canvas canonical origin activated; public CLI downloads and render-host installer verified",
+    "compatibility": "legacy nova origin health 200; CLI alias retained; device identity preserved"
+  },
+  "device": "canvas 1.9 installed; saved identity retained; expiry-aligned countdown; visible peripheral particles at ~30fps"
+}

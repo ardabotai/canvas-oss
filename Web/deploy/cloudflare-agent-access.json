@@ -1,0 +1,8 @@
+{
+  "description": "Nova: agent clients without browser challenges",
+  "expression": "(http.host eq \"nova.ardabot.ai\")",
+  "action": "skip",
+  "action_parameters": { "products": ["bic", "uaBlock", "securityLevel"] },
+  "logging": { "enabled": true },
+  "enabled": true
+}

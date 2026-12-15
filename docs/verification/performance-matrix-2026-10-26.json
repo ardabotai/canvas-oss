@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "scope": "synthetic 1080p canvas capture + production WebCodecs encoder/muxer + same-browser software decoder callbacks; excludes relay, transport, Android, physical presentation",
+  "createdAt": "2026-10-26T20:06:04.060Z",
+  "secondsPerCase": 5,
+  "source": {
+    "baselineRef": "HEAD",
+    "baselineCommit": "7bbeec509aa96e8551a912b73add76c35af240ab",
+    "baselineSha256": "620d629c6c8b3035fa1b4afb5b330cb21de0b006baa66b811806feeca9a2f2cb",
+    "changedSha256": "4d1b5830076fb2aa9f323264dbe00e6d46caae525ccb8bff9e9aa131d3d7f72b"
+  },
+  "host": {
+    "platform": "linux",
+    "kernel": "7.2.8-9-omarchy",
+    "cpuModel": "AMD Ryzen 5 9600X 6-Core Processor",
+    "logicalCPUs": 12,
+    "memoryBytes": 67054247936
+  },
+  "results": [
+    {
+      "bytes": 328225,
+      "measuredMs": 5000.5,
+      "videoCaptured": 150,
+      "videoEncoded": 150,
+      "videoDecoded": 150,
+      "audioEncoded": 244,
+      "audioDecoded": 244,
+      "queueDropped": 0,
+      "profileThrottled": 0,
+      "drawFrames": 303,
+      "drawIntervalMs": {
+        "samples": 302,
+        "p50": 16.699999928474426,
+        "p95": 16.799999952316284,
+        "max": 26.800000071525574
+      },
+      "encodeCallbackMs": {
+        "samples": 150,
+        "p50": 1.600000023841858,
+        "p95": 2.5999999046325684,
+        "max": 6.700000047683716
+      },
+      "decodeCallbackMs": {
+        "samples": 150,
+        "p50": 1.100000023841858,
+        "p95": 1.600000023841858,
+        "max": 3.8000000715255737
+      },
+      "drawToDecodedCallbackMs": {
+        "samples": 150,
+        "p50": 4.200000047683716,
+        "p95": 5.599999904632568,
+        "max": 43.300000071525574
+      },
+      "decoderErrors": [],
+      "captureError": null,
+      "reconnectToDecodedCallbackMs": 21.699999928474426,
+      "lastCapturedFrameAgeMs": 23.700000047683716,
+      "workload": "static-dashboard",
+      "mode": "baseline-animation",
+      "bitsPerSecond": 525107,
+      "videoEncodedFps": 29.997000299970004,
+      "videoDecodedFps": 29.997000299970004,
+      "rendererMainThreadBusyPercent": 15.408145788338812,
+      "browserProcessCpuPercent": 48.029260516541726,
+      "cpuMeasurementWallMs": 5059.41581,
+      "browserRSSBeforeBytes": 343003136,
+      "browserRSSAfterBytes": 1096708096,
+      "browserProcessCount": 5,
+      "jsHeapAfterBytes": 2645568
+    },
+    {
+      "bytes": 326866,
+      "measuredMs": 5000.5,
+      "videoCaptured": 150,
+      "videoEncoded": 148,
+      "videoDecoded": 148,
+      "audioEncoded": 250,
+      "audioDecoded": 250,
+      "queueDropped": 0,
+      "profileThrottled": 2,
+      "drawFrames": 301,
+      "drawIntervalMs": {
+        "samples": 300,
+        "p50": 16.699999928474426,
+        "p95": 16.799999952316284,
+        "max": 18.800000071525574
+      },
+      "encodeCallbackMs": {
+        "samples": 148,
+        "p50": 1.7000000476837158,
+        "p95": 2.899999976158142,
+        "max": 6
+      },
+      "decodeCallbackMs": {
+        "samples": 148,
+        "p50": 1.100000023841858,
+        "p95": 1.6999999284744263,
+        "max": 3.600000023841858
+      },
+      "drawToDecodedCallbackMs": {
+        "samples": 148,
+        "p50": 4.200000047683716,
+        "p95": 6.699999928474426,
+        "max": 21.699999928474426
+      },
+      "decoderErrors": [],
+      "captureError": null,
+      "reconnectToDecodedCallbackMs": 14.399999976158142,
+      "lastCapturedFrameAgeMs": 29.799999952316284,
+      "workload": "static-dashboard",
+      "mode": "changed-animation",
+      "bitsPerSecond": 522933,
+      "videoEncodedFps": 29.5970402959704,
+      "videoDecodedFps": 29.5970402959704,
+      "rendererMainThreadBusyPercent": 14.231876530392428,
+      "browserProcessCpuPercent": 45.50350469662297,
+      "cpuMeasurementWallMs": 5032.579392000001,
+      "browserRSSBeforeBytes": 404660224,
+      "browserRSSAfterBytes": 1099063296,
+      "browserProcessCount": 5,
+      "jsHeapAfterBytes": 3713744
+    },
+    {
+      "bytes": 178367,
+      "measuredMs": 5000.5,
+      "videoCaptured": 150,
+      "videoEncoded": 25,
+      "videoDecoded": 25,
+      "audioEncoded": 250,
+      "audioDecoded": 250,
+      "queueDropped": 0,
+      "profileThrottled": 125,
+      "drawFrames": 301,
+      "drawIntervalMs": {
+        "samples": 300,
+        "p50": 16.699999928474426,
+        "p95": 16.799999952316284,
+        "max": 16.800000071525574
+      },
+      "encodeCallbackMs": {
+        "samples": 25,
+        "p50": 2.3000000715255737,
+        "p95": 4.200000047683716,
+        "max": 8.5
+      },
+      "decodeCallbackMs": {
+        "samples": 25,
+        "p50": 1.5999999046325684,
+        "p95": 2,
+        "max": 3.5
+      },
+      "drawToDecodedCallbackMs": {
+        "samples": 25,
+        "p50": 5.5,
+        "p95": 7.400000095367432,
+        "max": 20.399999976158142
+      },
+      "decoderErrors": [],
+      "captureError": null,
+      "reconnectToDecodedCallbackMs": 19.100000023841858,
+      "lastCapturedFrameAgeMs": 23.399999976158142,
+      "workload": "static-dashboard",
+      "mode": "changed-static",
+      "bitsPerSecond": 285359,
+      "videoEncodedFps": 4.999500049995,
+      "videoDecodedFps": 4.999500049995,
+      "rendererMainThreadBusyPercent": 7.868629727532553,
+      "browserProcessCpuPercent": 18.87990753249296,
+      "cpuMeasurementWallMs": 5031.804305,
+      "browserRSSBeforeBytes": 404946944,
+      "browserRSSAfterBytes": 762417152,
+      "browserProcessCount": 5,
+      "jsHeapAfterBytes": 2306596
+    },
+    {
+      "bytes": 1012898,
+      "measuredMs": 5000.400000095367,
+      "videoCaptured": 149,
+      "videoEncoded": 128,
+      "videoDecoded": 128,
+      "audioEncoded": 247,
+      "audioDecoded": 247,
+      "queueDropped": 21,
+      "profileThrottled": 0,
+      "drawFrames": 297,
+      "drawIntervalMs": {
+        "samples": 296,
+        "p50": 16.699999928474426,
+        "p95": 22,
+        "max": 50.89999997615814
+      },
+      "encodeCallbackMs": {
+        "samples": 128,
+        "p50": 2.700000047683716,
+        "p95": 528.1000000238419,
+        "max": 953.8000000715256
+      },
+      "decodeCallbackMs": {
+        "samples": 128,
+        "p50": 1.8000000715255737,
+        "p95": 8.5,
+        "max": 24
+      },
+      "drawToDecodedCallbackMs": {
+        "samples": 128,
+        "p50": 6.100000023841858,
+        "p95": 562.3000000715256,
+        "max": 972.9000000953674
+      },
+      "decoderErrors": [],
+      "captureError": null,
+      "reconnectToDecodedCallbackMs": 21,
+      "lastCapturedFrameAgeMs": 21.59999990463257,
+      "workload": "animated",
+      "mode": "baseline-animation",
+      "bitsPerSecond": 1620507,
+      "videoEncodedFps": 25.59795216333869,
+      "videoDecodedFps": 25.59795216333869,
+      "rendererMainThreadBusyPercent": 28.9535399329207,
+      "browserProcessCpuPercent": 157.1852752401526,
+      "cpuMeasurementWallMs": 5032.2779839999985,
+      "browserRSSBeforeBytes": 404328448,
+      "browserRSSAfterBytes": 1167106048,
+      "browserProcessCount": 5,
+      "jsHeapAfterBytes": 2591664
+    },
+    {
+      "bytes": 1131518,
+      "measuredMs": 5000.600000023842,
+      "videoCaptured": 150,
+      "videoEncoded": 149,
+      "videoDecoded": 149,
+      "audioEncoded": 250,
+      "audioDecoded": 250,
+      "queueDropped": 0,
+      "profileThrottled": 1,
+      "drawFrames": 301,
+      "drawIntervalMs": {
+        "samples": 300,
+        "p50": 16.699999928474426,
+        "p95": 16.799999952316284,
+        "max": 16.800000071525574
+      },
+      "encodeCallbackMs": {
+        "samples": 149,
+        "p50": 2.5999999046325684,
+        "p95": 2.799999952316284,
+        "max": 5.899999976158142
+      },
+      "decodeCallbackMs": {
+        "samples": 149,
+        "p50": 1.7000000476837158,
+        "p95": 2,
+        "max": 3.5
+      },
+      "drawToDecodedCallbackMs": {
+        "samples": 149,
+        "p50": 5.700000047683716,
+        "p95": 6.299999952316284,
+        "max": 19.899999976158142
+      },
+      "decoderErrors": [],
+      "captureError": null,
+      "reconnectToDecodedCallbackMs": 14.300000071525574,
+      "lastCapturedFrameAgeMs": 31.5,
+      "workload": "animated",
+      "mode": "changed-animation",
+      "bitsPerSecond": 1810212,
+      "videoEncodedFps": 29.79642442892645,
+      "videoDecodedFps": 29.79642442892645,
+      "rendererMainThreadBusyPercent": 14.663152567989396,
+      "browserProcessCpuPercent": 58.60358616987503,
+      "cpuMeasurementWallMs": 5050.885438000001,
+      "browserRSSBeforeBytes": 405540864,
+      "browserRSSAfterBytes": 1099001856,
+      "browserProcessCount": 5,
+      "jsHeapAfterBytes": 3266540
+    },
+    {
+      "bytes": 424534,
+      "measuredMs": 5000.5,
+      "videoCaptured": 150,
+      "videoEncoded": 25,
+      "videoDecoded": 25,
+      "audioEncoded": 250,
+      "audioDecoded": 250,
+      "queueDropped": 0,
+      "profileThrottled": 125,
+      "drawFrames": 301,
+      "drawIntervalMs": {
+        "samples": 300,
+        "p50": 16.699999928474426,
+        "p95": 16.799999952316284,
+        "max": 17.899999976158142
+      },
+      "encodeCallbackMs": {
+        "samples": 25,
+        "p50": 3,
+        "p95": 4.700000047683716,
+        "max": 31.899999976158142
+      },
+      "decodeCallbackMs": {
+        "samples": 25,
+        "p50": 2.100000023841858,
+        "p95": 3,
+        "max": 3.600000023841858
+      },
+      "drawToDecodedCallbackMs": {
+        "samples": 25,
+        "p50": 6.699999928474426,
+        "p95": 10.700000047683716,
+        "max": 43.90000009536743
+      },
+      "decoderErrors": [],
+      "captureError": null,
+      "reconnectToDecodedCallbackMs": 17.5,
+      "lastCapturedFrameAgeMs": 25.299999952316284,
+      "workload": "animated",
+      "mode": "changed-static",
+      "bitsPerSecond": 679186,
+      "videoEncodedFps": 4.999500049995,
+      "videoDecodedFps": 4.999500049995,
+      "rendererMainThreadBusyPercent": 8.20952144177533,
+      "browserProcessCpuPercent": 25.639117124466974,
+      "cpuMeasurementWallMs": 5031.374496,
+      "browserRSSBeforeBytes": 405598208,
+      "browserRSSAfterBytes": 771555328,
+      "browserProcessCount": 5,
+      "jsHeapAfterBytes": 3303268
+    }
+  ],
+  "browser": "153.0.8010.12",
+  "notes": [
+    "Same-browser software decoder sees encoded chunks before WebM transport; mux bytes are measured separately. No Android/relay/device presentation latency claimed.",
+    "Static dashboard includes a 128x16 changing binary watermark for source-to-decoder latency; whole canvas redraws at requestAnimationFrame cadence in both workloads.",
+    "CPU is summed CDP process CPU deltas for processes present before and after each case; one saturated logical CPU is 100%, worker/hardware attribution unavailable.",
+    "RSS is summed Linux per-process VmRSS at start/end, double-counts shared pages, is not peak/private memory.",
+    "CPU timing includes short reconnect and cleanup after measured interval. Warmup, decoder instrumentation and watermark readback overhead are included identically; order is fixed and sample count small."
+  ]
+}

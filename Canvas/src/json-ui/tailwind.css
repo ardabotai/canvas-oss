@@ -1,0 +1,16 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+@source "../../node_modules/@json-render/shadcn/dist";
+@source "./Renderer.tsx";
+@theme inline {
+ --color-background: #101215; --color-foreground: #f3f4f5;
+ --color-card: #ffffff0c; --color-card-foreground: #f3f4f5;
+ --color-primary: #e2e6ec; --color-primary-foreground: #17191b;
+ --color-secondary: #ffffff14; --color-secondary-foreground: #f3f4f5;
+ --color-muted: #ffffff10; --color-muted-foreground: #a6afb8;
+ --color-accent: #ffffff20; --color-accent-foreground: #f3f4f5;
+ --color-destructive: #ff7777; --color-border: #ffffff25;
+ --color-input: #ffffff25; --color-ring: #d9e1ed;
+ --color-popover: #17191b; --color-popover-foreground: #f3f4f5;
+ --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-xl: 24px;
+}

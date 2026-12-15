@@ -1,0 +1,18 @@
+{
+  "name": "nova-cast",
+  "version": "0.1.0",
+  "description": "Canvas by ArdaBot gives your agent an interactive browser or TV screen.",
+  "author": {
+    "name": "ArdaBot"
+  },
+  "homepage": "https://canvas.ardabot.ai/agent",
+  "repository": "https://github.com/ardabotai/canvas-oss",
+  "keywords": [
+    "canvas",
+    "tv",
+    "screens",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

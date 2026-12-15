@@ -1,0 +1,39 @@
+{
+  "name": "lens-next-canvas",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "serve": "node serve.mjs",
+    "bench": "node benchmark.mjs",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@json-render/core": "0.21.0",
+    "@json-render/react": "0.21.0",
+    "@json-render/shadcn": "0.21.0",
+    "d3": "^7.9.0",
+    "esbuild-wasm": "^0.25.12",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "4.2.1",
+    "three": "^0.180.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@tailwindcss/cli": "4.2.1",
+    "@types/d3": "^7.4.3",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

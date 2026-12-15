@@ -1,0 +1,9 @@
+// Explicit opt-in only: gradle -I diagnostics/probe.gradle :app:assembleDebugAndroidTest
+allprojects { afterEvaluate { p ->
+    if (p.plugins.hasPlugin('com.android.application')) {
+        p.android.defaultConfig.testInstrumentationRunner = 'local.skylight.novakiosk.probe.NegotiationProbe'
+        p.android.sourceSets.androidTest.java.srcDir(new File(p.rootDir, 'diagnostics'))
+        // Sign the test APK on the existing signing host; never create/export keys.
+        p.android.buildTypes.debug.signingConfig = null
+    }
+}}

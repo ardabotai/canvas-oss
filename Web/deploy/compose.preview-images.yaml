@@ -1,0 +1,4 @@
+# Pair with compose.preview.yaml and compose.images.yaml (CI-built preview worker).
+services:
+  preview:
+    image: ${NOVA_IMAGE_REGISTRY:-ghcr.io/ardabotai}/nova-preview:${NOVA_IMAGE_TAG:-production}

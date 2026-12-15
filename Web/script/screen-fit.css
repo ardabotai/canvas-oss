@@ -1,0 +1,24 @@
+/* Web canvases are fixed screens, not scrolling documents. Layered important
+   rules retain this contract when component styles request overflow:auto. */
+@layer nova-screen-fit {
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  * {
+    overflow: clip !important;
+    overscroll-behavior: none !important;
+  }
+  body {
+    /* Keep child margins from collapsing outside the viewport-sized body. */
+    contain: layout !important;
+  }
+}
+
+/* Declarative video slots are painted by Nova's restricted outer player layer. */
+nova-video { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; }

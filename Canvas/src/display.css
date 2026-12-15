@@ -1,0 +1,76 @@
+/* A TV uses logical units, not its physical pixel count. The background and
+   component regions fill the viewport; only content receives safe insets. */
+:root{--unit:max(.65px,min(.052083333vw,.092592593vh));--body:calc(28 * var(--unit));--label:calc(23 * var(--unit));--title:calc(56 * var(--unit));--inset:calc(64 * var(--unit))}
+html,body,#root,.app{height:100%;overflow:hidden}
+body{font-size:var(--body)}
+.app-header{position:absolute;inset:0 0 auto;height:calc(68 * var(--unit));min-height:0;padding:0 calc(36 * var(--unit));z-index:5;background:linear-gradient(#111613e8,transparent);opacity:0;transition:opacity .2s;pointer-events:none}
+.app-header:hover,.app-header:focus-within{opacity:1;pointer-events:auto}
+.app-header button{pointer-events:auto}.brand{font-size:calc(28 * var(--unit))}.header-actions button{width:calc(48 * var(--unit));height:calc(48 * var(--unit))}
+.app .canvas{position:absolute;inset:0;display:block;margin:0;padding:0;width:100%;max-width:none;height:100%;overflow:hidden}
+.composition-layout{height:100%;width:100%;display:grid;gap:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;overflow:hidden}
+.composition-layout[data-panel-count="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
+.composition-layout[data-panel-count="2"]{grid-template-rows:1fr}
+.composition-layout[data-panel-count="3"]>.view-panel:first-child{grid-row:1 / 3}
+.app .view-panel{min-width:0;min-height:0;height:100%;padding:var(--inset);margin:0;border:0;border-radius:0;overflow:auto;scrollbar-width:thin;background:var(--bg);box-shadow:inset 0 0 0 1px var(--border)}
+.app .view-panel[data-size="full"]{box-shadow:none}
+.app .view-panel[data-size="quarter"]{padding:calc(36 * var(--unit)) calc(48 * var(--unit))}
+.app .view-panel>div{max-width:none;width:100%;min-height:100%;margin:0}
+h1,.app .layout-split h1,.app .layout-grid h1{font-size:var(--title);font-weight:450;letter-spacing:0}
+h2{font-size:calc(34 * var(--unit))}.view-eyebrow{font-size:var(--label);margin-bottom:calc(20 * var(--unit));letter-spacing:.08em}.view-eyebrow .live-label{font-size:var(--label)}
+.sources{font-size:var(--label);padding-top:calc(16 * var(--unit));margin-top:calc(24 * var(--unit));gap:calc(20 * var(--unit))}
+.weather-freshness,.observation-time{font-size:var(--label);margin:0 0 calc(18 * var(--unit));gap:calc(16 * var(--unit))}
+.weather-view{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;gap:calc(18 * var(--unit)) calc(72 * var(--unit))}
+.weather-view>.view-eyebrow,.weather-view>.weather-freshness,.weather-view>.sources{grid-column:1 / -1}
+.weather-top{grid-column:1;grid-row:3;align-self:center;gap:calc(24 * var(--unit))}.weather-top>div{min-width:0}
+.weather-description{font-size:var(--body);margin-top:calc(18 * var(--unit))}
+.app .temperature{font-size:calc(220 * var(--unit));font-weight:350;letter-spacing:-.04em;margin-top:calc(22 * var(--unit))}.temperature small{font-size:calc(32 * var(--unit));margin-bottom:calc(40 * var(--unit))}
+.app .weather-art{min-width:0;width:35%;max-width:none;flex-shrink:0}
+.high-low{font-size:var(--body);gap:calc(30 * var(--unit));margin-top:calc(20 * var(--unit))}
+.app .forecast,.daily-forecast{grid-column:2;grid-row:3;margin:0;align-self:center;width:100%}
+.forecast-heading,.forecast-heading span:last-child{font-size:var(--label)}.temperature-graph{height:calc(220 * var(--unit));margin-top:calc(32 * var(--unit))}
+.forecast-times strong{font-size:var(--body)}.forecast-times span{font-size:var(--label)}
+.app .weather-details{grid-column:1 / -1;justify-content:space-between;gap:calc(40 * var(--unit));margin:calc(18 * var(--unit)) 0}
+.weather-details span{font-size:var(--label);letter-spacing:.05em}.weather-details strong{font-size:calc(42 * var(--unit));font-weight:400}.weather-details small{font-size:var(--label)}
+.weather-view>.observation-time{grid-column:1 / -1;margin:0}.forecast-day,.forecast-day strong,.day-description,.day-rain{font-size:var(--label)}.forecast-day{padding:calc(18 * var(--unit)) 0}.forecast-day>span:first-child{width:calc(90 * var(--unit))}.day-rain{width:calc(65 * var(--unit))}
+[data-size="half"] .weather-view{display:flex;flex-direction:column;gap:calc(18 * var(--unit))}
+[data-size="half"] .weather-top{width:100%;flex:1;align-self:stretch}.app [data-size="half"] .temperature{font-size:calc(172 * var(--unit))}
+[data-size="half"] .temperature-graph{height:calc(120 * var(--unit))}
+[data-size="half"] .weather-details{gap:calc(24 * var(--unit))}.app [data-size="half"] .weather-details span{font-size:calc(21 * var(--unit))}
+[data-size="quarter"] .weather-view{display:flex;flex-direction:column;gap:calc(10 * var(--unit))}
+[data-size="quarter"] .weather-view>.view-eyebrow,[data-size="quarter"] .weather-view>.forecast,[data-size="quarter"] .weather-view>.daily-forecast,[data-size="quarter"] .weather-view>.weather-details,[data-size="quarter"] .weather-view>.observation-time,[data-size="quarter"] .weather-view>.sources{display:none}
+[data-size="quarter"] .weather-top{width:100%;flex:1;align-self:stretch}.app [data-size="quarter"] h1{font-size:calc(42 * var(--unit))}.app [data-size="quarter"] .temperature{font-size:calc(128 * var(--unit));margin-top:calc(14 * var(--unit))}
+[data-size="quarter"] .weather-description{font-size:calc(26 * var(--unit));margin-top:calc(8 * var(--unit))}
+[data-size="quarter"] .weather-freshness{order:1;font-size:var(--label);margin:calc(8 * var(--unit)) 0 0}[data-size="quarter"] .weather-freshness>span:not(:first-child){display:none}
+[data-size="quarter"] .high-low{margin-top:calc(10 * var(--unit))}
+.timer-view{display:flex;flex-direction:column;align-items:center;justify-content:center}.timer-view>.view-eyebrow{width:100%}
+.app .timer-view>h1{font-size:calc(48 * var(--unit))}.timer-dial{width:min(58vh,65vw);max-height:65vh;margin:calc(18 * var(--unit)) auto;flex-shrink:1;min-height:0}
+.timer-value strong{font-size:calc(150 * var(--unit));font-weight:350;letter-spacing:0}.timer-value>span{font-size:var(--label);letter-spacing:.08em}.timer-note{font-size:var(--label);margin-top:calc(20 * var(--unit))}
+.timer-actions button{font-size:var(--body);padding:calc(12 * var(--unit)) calc(30 * var(--unit));border-radius:calc(36 * var(--unit))}
+[data-size="half"] .timer-dial{width:min(56vh,38vw)}[data-size="half"] .timer-value strong{font-size:calc(128 * var(--unit))}
+[data-size="quarter"] .timer-dial{width:min(27vh,32vw);margin:calc(10 * var(--unit)) auto}[data-size="quarter"] .timer-value strong{font-size:calc(84 * var(--unit))}[data-size="quarter"] .timer-view>h1{font-size:calc(34 * var(--unit))}
+[data-size="quarter"] .timer-view>.view-eyebrow,[data-size="quarter"] .timer-note,[data-size="quarter"] .timer-value>span{display:none}
+[data-size="quarter"] .timer-actions button{font-size:var(--label);padding:calc(8 * var(--unit)) calc(24 * var(--unit))}
+.search-summary,.result p{font-size:var(--body);max-width:none;line-height:1.45}.result-title,.media-view .result-title{font-size:calc(34 * var(--unit))}.result-source,.result-index,.playable,.text-action{font-size:var(--label)}
+.result{padding:calc(28 * var(--unit)) 0;gap:calc(28 * var(--unit))}.result-image{width:calc(300 * var(--unit));height:calc(200 * var(--unit))}.result-list{margin-top:calc(30 * var(--unit))}
+[data-size="full"] .result-list{display:grid;grid-template-columns:1fr 1fr;gap:calc(40 * var(--unit))}[data-size="quarter"] .search-summary,[data-size="quarter"] .result p,[data-size="quarter"] .result-image{display:none}
+.saved-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(28 * var(--unit))}.saved-card{padding:calc(32 * var(--unit))}.saved-card h2{font-size:calc(34 * var(--unit))}.saved-card p,.saved-open,.saved-card-number{font-size:var(--label)}
+[data-size="half"] .saved-grid,[data-size="quarter"] .saved-grid{grid-template-columns:1fr}[data-size="quarter"] .saved-card p,[data-size="quarter"] .saved-symbol{display:none}
+.app .canvas-home{display:flex;padding:var(--inset)}.home{max-width:none;height:100%;width:100%;padding:calc(76 * var(--unit)) calc(40 * var(--unit)) calc(30 * var(--unit));display:flex;flex-direction:column;justify-content:center}
+.home h1{font-size:calc(120 * var(--unit));font-weight:400;letter-spacing:-.025em;margin-top:calc(26 * var(--unit))}.home-kicker,.home-footnote{font-size:var(--label)}.home>p{font-size:var(--body);margin-top:calc(26 * var(--unit))}
+.home-optic{width:45%;height:65%;right:0;top:10%}.home-optic>span{width:35%;height:35%;inset:32%}
+.suggestions{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:0 calc(36 * var(--unit));margin-top:calc(48 * var(--unit))}.suggestions button{font-size:var(--body);padding:calc(24 * var(--unit)) 0;gap:calc(16 * var(--unit))}.suggestions svg{width:calc(24 * var(--unit));height:calc(24 * var(--unit))}.home-footnote{margin-top:calc(28 * var(--unit))}
+.interaction-area,.native-chrome .interaction-area{position:absolute;z-index:6;left:50%;bottom:calc(18 * var(--unit));transform:translateX(-50%);max-width:calc(1200 * var(--unit));padding:calc(12 * var(--unit));background:#111613ed;border-radius:calc(20 * var(--unit));opacity:0;transition:opacity .2s}
+.interaction-area:hover,.interaction-area:focus-within,.interaction-area:has(.conversation){opacity:1}.command-bar input,.reply{font-size:var(--body)}.transcript,.input-hint,.bottom-status{font-size:var(--label)}.conversation{max-height:30vh}
+.composition-error{position:absolute;z-index:6;bottom:0;left:0;right:0;background:var(--bg);padding:calc(20 * var(--unit));font-size:var(--label)}
+.loading-view,.view-error{height:100%;min-height:0}.loading-view p,.view-error p{font-size:var(--body)}
+.app .canvas:has(.view-video),.app .canvas:has(.view-music){inset:0;height:100%;padding:0}
+.app .view-video,.app .view-music{padding:0;position:static}
+.video-sidebar,.layout-focus .spotify-sidebar{top:0;bottom:0;right:0;height:100%;width:calc(350 * var(--unit));padding:calc(32 * var(--unit)) calc(24 * var(--unit));border-radius:0}
+.video-sidebar{width:calc(300 * var(--unit))}
+.video-sidebar h1,.spotify-now-playing h1{font-size:calc(30 * var(--unit))}.spotify-heading{font-size:calc(28 * var(--unit))}
+.video-sidebar p,.video-sidebar button,.video-sidebar h2,.video-volume,.spotify-sidebar p,.spotify-sidebar button,.spotify-search input,.spotify-search label,.spotify-results h2,.spotify-results small,.spotify-volume>span,.spotify-label,.spotify-context,.spotify-progress>div,.spotify-live{font-size:calc(22 * var(--unit))}
+@media(max-aspect-ratio:1/1){.suggestions{grid-template-columns:1fr 1fr}.weather-view{display:flex;flex-direction:column}.weather-top{width:100%;flex:1}.home-optic{opacity:.5}.home h1{font-size:calc(88 * var(--unit))}}
+@media(prefers-reduced-motion:reduce){.app-header,.interaction-area{transition:none}}
+
+/* Native hosts own the single floating menu and preserve edge-to-edge surfaces. */
+.native-chrome .app-header,.native-chrome .interaction-area,.native-chrome .video-sidebar,.native-chrome .spotify-sidebar{display:none}

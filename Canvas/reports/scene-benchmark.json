@@ -1,0 +1,20 @@
+{
+  "measuredAt": "2026-09-18T14:20:42.342Z",
+  "kind": "synthetic bundled canvas update to double-animation-frame paint; no ASR, provider, network data fetch or native bridge overhead",
+  "runs": [
+    {
+      "engine": "chromium",
+      "samples": 30,
+      "medianMS": 32.2,
+      "p95MS": 32.4,
+      "maxMS": 32.4
+    },
+    {
+      "engine": "webkit",
+      "samples": 30,
+      "medianMS": 32,
+      "p95MS": 33,
+      "maxMS": 33
+    }
+  ]
+}

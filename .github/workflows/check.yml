@@ -1,0 +1,226 @@
+name: canvas checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  self-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate fresh deployment configuration
+        working-directory: self-host
+        run: |
+          ./init.sh canvas.example.org
+          test "$(stat -c %a .env)" = 600
+          git check-ignore -q .env
+          if ./init.sh another.example.org; then exit 1; fi
+          docker compose config --quiet
+          docker compose run --rm --no-deps edge caddy validate --config /etc/caddy/Caddyfile
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: "27.3"
+          elixir-version: "1.18.4"
+      - run: mix local.hex --force && mix local.rebar --force
+      - run: pnpm --dir Canvas install --frozen-lockfile
+      - run: pnpm --dir Web install --frozen-lockfile
+      - run: pnpm --dir Web exec playwright install --with-deps chromium
+      - run: pnpm --dir Canvas test
+      - run: pnpm --dir Canvas build
+      - run: pnpm --dir Canvas e2e --project=chromium --workers=1 kit.spec.ts
+      - run: pnpm --dir Web test:connections
+      - run: pnpm --dir Web test
+      - run: pnpm --dir Web typecheck
+      - run: pnpm --dir Web build
+  e2e:
+    # Browser end-to-end suite (Chromium). cast.spec needs branded Chrome and
+    # runs separately; the webkit-phone project is not yet gated in CI.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: "27.3"
+          elixir-version: "1.18.4"
+      - run: mix local.hex --force && mix local.rebar --force
+      - run: pnpm --dir Canvas install --frozen-lockfile
+      - run: pnpm --dir Web install --frozen-lockfile
+      - run: pnpm --dir Web exec playwright install --with-deps chromium
+      - run: pnpm --dir Web build
+      - run: pnpm --dir Web e2e --project=chromium --trace off --reporter=line,html
+        env:
+          CI: "true"
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: Web/playwright-report
+          retention-days: 7
+  cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: LocalConnector/cli
+      - run: cargo test --locked --manifest-path LocalConnector/cli/Cargo.toml
+  relay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test DisplayRelay/private-control.test.mjs DisplayRelay/test/*.test.mjs
+      - run: node LocalConnector/private-media/build-relay-ui.mjs && git diff --exit-code -- DisplayRelay/private-control-ui.mjs
+      - run: node --test LocalConnector/feeds/*.test.mjs
+      - run: node --test LocalConnector/private-media/session.test.mjs LocalConnector/private-media/owner-auth.test.mjs LocalConnector/private-media/canvas-owner-auth.test.mjs
+      - run: node DisplayRelay/bench/forwarding.mjs --out /tmp/canvas-relay-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-relay-benchmark
+          path: /tmp/canvas-relay-benchmark.json
+
+  viewport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: LocalConnector/cli
+      - name: Start synthetic Linux audio output
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio ffmpeg
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=canvas_ci
+          pactl set-default-sink canvas_ci
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Install the matching Chrome sandbox helper for this CI job
+        env:
+          CANVAS_CI_CHROME: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          # Retain Chrome's sandbox on Ubuntu's restricted user-namespace hosts.
+          # This helper ships in the official CfT archive and is job-local.
+          canvas_ci_sandbox=/usr/local/sbin/canvas-ci-chrome-sandbox
+          canvas_ci_sandbox_source="$(dirname "$CANVAS_CI_CHROME")/chrome_sandbox"
+          test -f "$canvas_ci_sandbox_source"
+          sudo install -o root -g root -m 4755 "$canvas_ci_sandbox_source" "$canvas_ci_sandbox"
+          test -u "$canvas_ci_sandbox"
+          test "$(stat -c %u "$canvas_ci_sandbox")" = 0
+          echo "CHROME_DEVEL_SANDBOX=$canvas_ci_sandbox" >> "$GITHUB_ENV"
+      - run: cargo build --locked --manifest-path LocalConnector/cli/Cargo.toml --bin canvas
+      - run: node --test LocalConnector/host/tests/capture.test.mjs LocalConnector/host/tests/stream-profile.test.mjs LocalConnector/host/tests/rtc.test.mjs
+      - run: node LocalConnector/host/tests/viewport-e2e.mjs
+        env:
+          NOVA_HOST_CHROME: ${{ steps.chrome.outputs.chrome-path }}
+      - run: node LocalConnector/host/tests/recovery-e2e.mjs
+        env:
+          NOVA_HOST_CHROME: ${{ steps.chrome.outputs.chrome-path }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.0.0
+      - run: pnpm --dir Web install --frozen-lockfile
+      - name: Verify isolated private control and adaptive gestures
+        run: |
+          node --test LocalConnector/private-media/redirect-boundary.test.mjs LocalConnector/private-media/storage-restore.test.mjs LocalConnector/private-media/canvas-owner-http.test.mjs
+          node LocalConnector/private-media/view-controls.test.mjs
+          node LocalConnector/private-media/e2e.mjs
+          node --test LocalConnector/private-media/delegated-host.test.mjs LocalConnector/private-media/native-driver.test.mjs
+          node LocalConnector/private-media/delegated-e2e.mjs
+          (cd /tmp && node --test "$GITHUB_WORKSPACE/LocalConnector/private-media/delegated-host.test.mjs")
+        env:
+          NOVA_HOST_CHROME: ${{ steps.chrome.outputs.chrome-path }}
+      - run: node LocalConnector/host/tests/rtc-e2e.mjs --out /tmp/canvas-rtc-e2e.json
+        env:
+          NOVA_HOST_CHROME: ${{ steps.chrome.outputs.chrome-path }}
+      - run: node LocalConnector/host/tests/native-rtc-e2e.mjs --out /tmp/canvas-native-rtc-e2e.json
+        env:
+          NOVA_HOST_CHROME: ${{ steps.chrome.outputs.chrome-path }}
+      - uses: actions/checkout@v4
+        with:
+          repository: coturn/coturn
+          ref: 678996a52954ddc7a44afd9f72f5b5c647e41083 # 4.7.0
+          path: .fixture-coturn
+          persist-credentials: false
+      - name: Build isolated TURN fixture
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libevent-dev libssl-dev
+          cd .fixture-coturn
+          ./configure --prefix=/tmp/canvas-turn-fixture
+          make -j2
+      - name: Verify actual coturn address-range boundaries
+        run: |
+          cc -I .fixture-coturn/src -I .fixture-coturn/src/client DisplayRelay/test/turn-ranges.c .fixture-coturn/lib/libturnclient.a -lssl -lcrypto -levent -lpthread -o /tmp/canvas-turn-ranges
+          /tmp/canvas-turn-ranges
+      - run: python3 DisplayRelay/test/turn-policy.py --turn-server-binary "$PWD/.fixture-coturn/bin/turnserver" > /tmp/canvas-turn-policy.json
+      - run: node LocalConnector/host/tests/native-rtc-e2e.mjs --turn-server-binary "$PWD/.fixture-coturn/bin/turnserver" --out /tmp/canvas-turn-e2e.json
+        env:
+          NOVA_HOST_CHROME: ${{ steps.chrome.outputs.chrome-path }}
+      - run: NOVA_DISPLAY_WEBRTC=1 cargo test --locked --manifest-path LocalConnector/cli/Cargo.toml --test host_lifecycle
+        env:
+          NOVA_HOST_CHROME: ${{ steps.chrome.outputs.chrome-path }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isolated-rtc-e2e
+          path: |
+            /tmp/canvas-rtc-e2e.json
+            /tmp/canvas-native-rtc-e2e.json
+            /tmp/canvas-turn-e2e.json
+            /tmp/canvas-turn-policy.json
+      - name: Remove the CI-only sandbox helper
+        if: always()
+        run: sudo rm -f /usr/local/sbin/canvas-ci-chrome-sandbox
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.4.1
+      - run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
+      - run: ./build.sh :app:testDebugUnitTest
+        working-directory: LocalConnector/android-receiver

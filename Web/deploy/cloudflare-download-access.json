@@ -1,0 +1,8 @@
+{
+  "description": "Nova downloads: programmatic GET and HEAD",
+  "expression": "(http.host eq \"downloads.ardabot.ai\" and http.request.method in {\"GET\" \"HEAD\"})",
+  "action": "skip",
+  "action_parameters": { "products": ["bic"] },
+  "logging": { "enabled": true },
+  "enabled": true
+}

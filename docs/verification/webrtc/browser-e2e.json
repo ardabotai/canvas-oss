@@ -1,0 +1,118 @@
+{
+  "scope": "synthetic local captured canvas/tone -> production RTC sender -> authenticated HTTP signaling -> Chromium RTP decode/video callbacks/audio PCM; not Android/WAN/TURN/physical audio",
+  "cases": [
+    {
+      "workload": "static",
+      "transport": "webrtc",
+      "elapsedMs": 3496,
+      "startupToFirstFrameMs": 205,
+      "relayMediaBytes": 0,
+      "sender": {
+        "state": "connected",
+        "localCandidateType": "host",
+        "remoteCandidateType": "host",
+        "candidateProtocol": "udp",
+        "bytesSent": 119056,
+        "bytesReceived": 0,
+        "framesEncoded": 83,
+        "framesDecoded": null,
+        "framesRendered": null,
+        "framesDropped": null,
+        "audioPacketsReceived": null,
+        "currentRoundTripTimeMs": 0,
+        "jitterMs": null,
+        "sampleAgeMs": 0,
+        "negotiationMs": 158.5
+      },
+      "receiver": {
+        "renderCallbacks": 82,
+        "firstFrameAt": 1793050554099,
+        "framesDecoded": 82,
+        "bytesReceived": 119056,
+        "audioPackets": 168,
+        "audioPcmRms": 0.6958969615323803,
+        "localCandidateType": "host",
+        "remoteCandidateType": "host"
+      }
+    },
+    {
+      "workload": "animated",
+      "transport": "webrtc",
+      "elapsedMs": 3456,
+      "startupToFirstFrameMs": 200,
+      "relayMediaBytes": 0,
+      "sender": {
+        "state": "connected",
+        "localCandidateType": "host",
+        "remoteCandidateType": "host",
+        "candidateProtocol": "udp",
+        "bytesSent": 182017,
+        "bytesReceived": 0,
+        "framesEncoded": 81,
+        "framesDecoded": null,
+        "framesRendered": null,
+        "framesDropped": null,
+        "audioPacketsReceived": null,
+        "currentRoundTripTimeMs": 0,
+        "jitterMs": null,
+        "sampleAgeMs": 0,
+        "negotiationMs": 143
+      },
+      "receiver": {
+        "renderCallbacks": 81,
+        "firstFrameAt": 1793050557599,
+        "framesDecoded": 81,
+        "bytesReceived": 182017,
+        "audioPackets": 175,
+        "audioPcmRms": 0.7124539706590899,
+        "localCandidateType": "host",
+        "remoteCandidateType": "host"
+      }
+    },
+    {
+      "transport": "https-fallback",
+      "forced": "real-server-negotiation-deadline",
+      "bytes": 149623,
+      "decoded": {
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "workload": "animated",
+      "transport": "webrtc",
+      "elapsedMs": 3470,
+      "startupToFirstFrameMs": 198,
+      "relayMediaBytes": 0,
+      "sender": {
+        "state": "connected",
+        "localCandidateType": "host",
+        "remoteCandidateType": "host",
+        "candidateProtocol": "udp",
+        "bytesSent": 196550,
+        "bytesReceived": 0,
+        "framesEncoded": 80,
+        "framesDecoded": null,
+        "framesRendered": null,
+        "framesDropped": null,
+        "audioPacketsReceived": null,
+        "currentRoundTripTimeMs": 0,
+        "jitterMs": null,
+        "sampleAgeMs": 0,
+        "negotiationMs": 144.5
+      },
+      "receiver": {
+        "renderCallbacks": 79,
+        "firstFrameAt": 1793050587681,
+        "framesDecoded": 79,
+        "bytesReceived": 196550,
+        "audioPackets": 176,
+        "audioPcmRms": 0.7067469103036218,
+        "localCandidateType": "host",
+        "remoteCandidateType": "host"
+      }
+    }
+  ],
+  "browser": "153.0.8010.12",
+  "negotiationExpiryMs": 23102
+}

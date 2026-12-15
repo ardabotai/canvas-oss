@@ -1,0 +1,78 @@
+{
+  "scope": "synthetic loopback (optional real coturn) native display_run + real Chrome tabCapture + RTP audio/video decode; not Android/physical/WAN",
+  "cases": [
+    {
+      "label": "native-first-connection",
+      "elapsedMs": 2501,
+      "sender": {
+        "audioPacketsReceived": null,
+        "bytesReceived": 0,
+        "bytesSent": 43307,
+        "candidateProtocol": "udp",
+        "currentRoundTripTimeMs": 0,
+        "framesDecoded": null,
+        "framesDropped": null,
+        "framesEncoded": 16,
+        "framesRendered": null,
+        "jitterMs": null,
+        "localCandidateType": "relay",
+        "negotiationMs": 705.2999999523163,
+        "remoteCandidateType": "relay",
+        "sampleAgeMs": 0,
+        "state": "connected"
+      },
+      "receiver": {
+        "renderCallbacks": 16,
+        "firstFrameAt": 1793105822839,
+        "framesDecoded": 16,
+        "bytesReceived": 42986,
+        "audioPackets": 112,
+        "audioPcmRms": 0.7013023498917046,
+        "localCandidateType": "relay",
+        "remoteCandidateType": "relay"
+      },
+      "relayMediaBytes": 0
+    },
+    {
+      "label": "unanswered-timeout-native-HTTPS-fallback",
+      "negotiationTimeoutMs": 15376,
+      "bytes": 42688,
+      "decoded": {
+        "width": 640,
+        "height": 360
+      }
+    },
+    {
+      "label": "native-reconnect",
+      "elapsedMs": 2937,
+      "sender": {
+        "audioPacketsReceived": null,
+        "bytesReceived": 0,
+        "bytesSent": 43657,
+        "candidateProtocol": "udp",
+        "currentRoundTripTimeMs": 0,
+        "framesDecoded": null,
+        "framesDropped": null,
+        "framesEncoded": 16,
+        "framesRendered": null,
+        "jitterMs": null,
+        "localCandidateType": "relay",
+        "negotiationMs": 668.5,
+        "remoteCandidateType": "relay",
+        "sampleAgeMs": 0,
+        "state": "connected"
+      },
+      "receiver": {
+        "renderCallbacks": 16,
+        "firstFrameAt": 1793105844221,
+        "framesDecoded": 16,
+        "bytesReceived": 43657,
+        "audioPackets": 86,
+        "audioPcmRms": 0.69672021885275,
+        "localCandidateType": "relay",
+        "remoteCandidateType": "relay"
+      },
+      "relayMediaBytes": 0
+    }
+  ]
+}

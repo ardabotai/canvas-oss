@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'local.skylight.novakiosk'
+    compileSdkVersion 'android-37.0'
+    defaultConfig {
+        applicationId 'local.skylight.novakiosk'
+        minSdk 26
+        targetSdk 32
+        versionCode 16
+        versionName '1.15-canvas'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation 'io.github.webrtc-sdk:android:150.7871.04'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+    implementation 'androidx.media3:media3-exoplayer:1.11.1'
+    implementation 'androidx.media3:media3-ui:1.11.1'
+    implementation 'androidx.media3:media3-datasource-okhttp:1.11.1'
+    implementation 'com.google.zxing:core:3.5.4'
+}

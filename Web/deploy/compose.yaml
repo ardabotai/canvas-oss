@@ -1,0 +1,88 @@
+name: nova
+services:
+  connections:
+    build: ../ConnectionService
+    environment:
+      NOVA_PUBLIC_ORIGIN: ${NOVA_PUBLIC_ORIGIN:?Set the public HTTPS origin}
+      NOVA_CONTROL_SECRET: ${NOVA_CONTROL_SECRET:?Set the service secret}
+      NOVA_STATE_DIR: /var/lib/nova
+      NOVA_MAX_ROOMS: "128"
+      NOVA_MAX_OPERATIONS: "2000"
+    mem_limit: 1g
+    volumes: ["nova-state:/var/lib/nova"]
+    restart: unless-stopped
+    networks: [control]
+  web:
+    build:
+      context: ../..
+      dockerfile: Web/Dockerfile
+    environment:
+      NOVA_PUBLIC_ORIGIN: ${NOVA_PUBLIC_ORIGIN}
+      NOVA_CONTROL_URL: http://connections:4001
+      NOVA_CONTROL_SECRET: ${NOVA_CONTROL_SECRET}
+      NOVA_CONNECTOR_STATE_PATH: /var/lib/nova-connectors/grants.json
+      NOVA_CAST_APP_ID: ${NOVA_CAST_APP_ID:-}
+      NOVA_TRUST_PROXY: "1"
+      NOVA_REQUIRE_BROWSER_CHECK: ${NOVA_REQUIRE_BROWSER_CHECK:-0}
+      NOVA_TURNSTILE_SITE_KEY: ${NOVA_TURNSTILE_SITE_KEY:-}
+      NOVA_TURNSTILE_SECRET: ${NOVA_TURNSTILE_SECRET:-}
+    volumes: ["nova-connectors:/var/lib/nova-connectors"]
+    depends_on: [connections]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+    mem_limit: 1g
+    restart: unless-stopped
+    networks: [control, outbound]
+  edge:
+    image: caddy:2.11.2-alpine
+    ports: ["127.0.0.1:3000:8080"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    depends_on: [web, connections]
+    mem_limit: 128m
+    restart: unless-stopped
+    networks:
+      control:
+      ingress:
+        ipv4_address: 172.30.0.3
+  tunnel:
+    image: cloudflare/cloudflared:2026.9.0
+    command:
+      [
+        "tunnel",
+        "--no-autoupdate",
+        "run",
+        "--token-file",
+        "/run/secrets/tunnel-token",
+      ]
+    user: "0:0"
+    volumes: ["/opt/nova/secrets/tunnel-token:/run/secrets/tunnel-token:ro"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [edge]
+    mem_limit: 256m
+    restart: unless-stopped
+    networks:
+      ingress:
+        ipv4_address: 172.30.0.2
+networks:
+  control:
+    internal: true
+  outbound:
+  ingress:
+    ipam:
+      config: [{ subnet: 172.30.0.0/24 }]
+
+volumes:
+  nova-connectors:
+  nova-state:

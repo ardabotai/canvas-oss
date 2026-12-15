@@ -1,0 +1,24 @@
+{
+	auto_https off
+	admin off
+}
+:8080 {
+	# cloudflared is the only trusted ingress; never trust client-supplied IP headers.
+	@untrusted not remote_ip 172.30.0.2
+	handle @untrusted {
+		respond 403
+	}
+	@private path /internal/*
+	handle @private {
+		respond 404
+	}
+	@socket path /control/socket
+	handle @socket {
+		reverse_proxy connections:4001
+	}
+	handle {
+		reverse_proxy web:3000 {
+			header_up X-Nova-Client-IP {http.request.header.CF-Connecting-IP}
+		}
+	}
+}

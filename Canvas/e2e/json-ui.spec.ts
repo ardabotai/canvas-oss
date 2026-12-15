@@ -1,0 +1,28 @@
+import {test,expect} from '@playwright/test';
+const spec={root:'screen',elements:{screen:{type:'Screen',props:{tone:'ocean'},children:['title','value','name','save']},title:{type:'Heading',props:{text:'Portfolio notes',level:'h1'}},value:{type:'Metric',props:{label:'Demo value',value:{$state:'/data/price'},unit:'USD'}},name:{type:'Input',props:{label:'Note',name:'note',value:{$bindState:'/draft/note'}}},save:{type:'Button',props:{label:'Save note'},on:{press:{action:'state.save',params:{}}}}}};
+const payload={presentation:'phone',safeArea:{top:60,right:0,bottom:34,left:0},instanceID:'json-one',sceneRevision:1,data:{price:123},state:{revision:0,value:{note:''}},artifact:{format:'json-render',id:'json',definition:{id:'generated-json',version:1,title:'Notes',description:'JSON fixture',examples:[],paramsSchema:{type:'object',properties:{},additionalProperties:false},dataAdapters:[],actions:['set_params'],renderer:'generated',artifactID:'json'},source:JSON.stringify(spec),initialParams:{},examples:[{}],sources:[],stateSchema:{type:'object',properties:{note:{type:'string'}},additionalProperties:false},initialState:{note:''}}};
+for(const viewport of [{width:402,height:874},{width:874,height:402}])test(`shadcn spec renders without compiler and preserves drafts at ${viewport.width}`,async({page})=>{
+ await page.setViewportSize(viewport);
+ await page.addInitScript(()=>{(window as any).__messages=[];(window as any).webkit={messageHandlers:{lens:{postMessage:(m:unknown)=>(window as any).__messages.push(m)}}};});
+ const requests:string[]=[];page.on('request',r=>requests.push(r.url()));
+ await page.goto('/artifact.html');await page.waitForFunction(()=>!!window.lensNext);
+ const data={...payload,safeArea:viewport.width>viewport.height?{top:0,right:60,bottom:21,left:60}:payload.safeArea};
+ await page.evaluate(p=>window.lensNext.artifact?.(p as any),data);
+ await expect.poll(()=>page.evaluate(()=>(window as any).__messages.filter((m:any)=>m.type==='render.receipt').at(-1)?.payload.status)).toBe('paint');
+ await expect(page.getByRole('heading',{name:'Portfolio notes'})).toBeVisible();
+ expect(requests.some(url=>url.includes('esbuild.wasm')||url.startsWith('blob:'))).toBe(false);
+ expect(await page.locator('.nova-json-screen').boundingBox()).toEqual({x:0,y:0,width:viewport.width,height:viewport.height});
+ await page.getByLabel('Note',{exact:true}).fill('Keep this draft');
+ await page.evaluate(p=>window.lensNext.artifact?.(p as any),{...data,data:{price:456}});
+ await expect(page.locator('.nova-json-metric')).toContainText('456');
+ await expect(page.getByLabel('Note',{exact:true})).toHaveValue('Keep this draft');
+ const button=page.getByRole('button',{name:'Save note'});await button.click();await expect(button).toBeDisabled();
+ let save=await page.evaluate(()=>(window as any).__messages.find((m:any)=>m.type==='state.update'));
+ expect(save.payload.value).toEqual({note:'Keep this draft'});
+ await page.evaluate(id=>window.lensNext.stateAck?.({requestID:id,error:'Storage unavailable'}),save.payload.requestID);
+ await expect(page.getByRole('status')).toContainText('Storage unavailable');await expect(button).toBeEnabled();
+ await button.click();save=await page.evaluate(()=>(window as any).__messages.filter((m:any)=>m.type==='state.update').at(-1));
+ await page.evaluate(id=>window.lensNext.stateAck?.({requestID:id,revision:1,value:{note:'Keep this draft'}}),save.payload.requestID);
+ await expect(button).toBeEnabled();
+ await page.screenshot({path:`../reports/local/json-ui-${viewport.width}.png`});
+});

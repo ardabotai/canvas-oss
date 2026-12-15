@@ -1,0 +1,12 @@
+[Unit]
+Description=Pull and deploy the promoted Nova release
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/nova/app/Web/deploy/nova-update.sh
+# Health checks plus one rollback stay well inside this.
+TimeoutStartSec=15min
+Nice=10

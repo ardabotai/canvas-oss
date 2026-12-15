@@ -1,0 +1,9 @@
+.next/
+*.tsbuildinfo
+public/renderer/
+test-results/
+playwright-report/
+coverage/
+
+preview-worker/dist/
+public/offline.js

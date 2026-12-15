@@ -1,0 +1,73 @@
+name: nova-cast-dev
+
+services:
+  connections:
+    build:
+      context: ./Web/ConnectionService
+      target: development
+    command: sh -c 'mix deps.get && exec mix run --no-halt'
+    environment:
+      MIX_ENV: dev
+      HOST: 0.0.0.0
+      NOVA_CONNECTION_PORT: "4001"
+      NOVA_PUBLIC_ORIGIN: http://127.0.0.1:${NOVA_DEV_PORT:-3000}
+      NOVA_CONTROL_SECRET: ${NOVA_CONTROL_SECRET:?Run ./script/dev.sh to initialize local configuration}
+      NOVA_STATE_DIR: /var/lib/nova
+    volumes:
+      - ./Web/ConnectionService:/app
+      - connection-deps:/app/deps
+      - connection-build:/app/_build
+      - connection-state:/var/lib/nova
+
+  web:
+    build:
+      context: .
+      dockerfile: Web/Dockerfile
+      target: development
+    command: sh -c 'pnpm --dir Canvas install --frozen-lockfile && pnpm --dir Web install --frozen-lockfile && exec pnpm --dir Web dev'
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NOVA_PUBLIC_ORIGIN: http://127.0.0.1:${NOVA_DEV_PORT:-3000}
+      NOVA_CONTROL_URL: http://connections:4001
+      NOVA_CONTROL_SECRET: ${NOVA_CONTROL_SECRET}
+      NOVA_TRUST_PROXY: "1"
+      # Polling makes mounted source changes visible through Docker Desktop.
+      WATCHPACK_POLLING: "true"
+      NOVA_DEV_WEBPACK: "1"
+      NOVA_DEV_DISABLE_STRICT_MODE: "1"
+    volumes:
+      - ./Canvas:/app/Canvas
+      - ./Web:/app/Web
+      - canvas-deps:/app/Canvas/node_modules
+      - web-deps:/app/Web/node_modules
+      - next-cache:/app/Web/.next
+      - renderer:/app/Web/public/renderer
+    depends_on:
+      - connections
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      start_period: 120s
+      retries: 20
+
+  edge:
+    image: caddy:2.11.2-alpine
+    ports:
+      - "127.0.0.1:${NOVA_DEV_PORT:-3000}:8080"
+    volumes:
+      - ./Web/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  canvas-deps:
+  web-deps:
+  next-cache:
+  renderer:
+  connection-deps:
+  connection-build:
+  connection-state:

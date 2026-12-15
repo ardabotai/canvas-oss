@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.r4v3n-art/nova-cast",
+  "title": "Canvas Cast",
+  "description": "Canvas by ArdaBot gives your agent an interactive browser or TV screen.",
+  "repository": {
+    "url": "https://github.com/ardabotai/canvas-oss",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://canvas.ardabot.ai/mcp"
+    }
+  ]
+}
