@@ -58,7 +58,15 @@ in your change. Keep credentials and preview links out of examples.
 ### Relay, native clients and distribution
 
 Run the commands for the component you changed. The relay uses Node 24.
-The CLI and sink use the stable Rust toolchain.
+The CLI and sink use the stable Rust toolchain. Run the relay suite on Linux:
+its admission fixtures use multiple 127/8 source addresses, which do not all
+bind by default on macOS. From a Mac with Docker, you can run the relay tests
+without changing the host network:
+
+```sh
+docker run --rm --mount "type=bind,src=$PWD,dst=/src,readonly" -w /src \
+  node:24-bookworm-slim sh -c 'node --test DisplayRelay/private-control.test.mjs DisplayRelay/test/*.test.mjs'
+```
 
 ```sh
 node --test DisplayRelay/private-control.test.mjs DisplayRelay/test/*.test.mjs

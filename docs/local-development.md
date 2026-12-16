@@ -1,7 +1,10 @@
 # Local development with Docker Compose
 
 Install OpenSSL and Docker with the Compose plugin. Start the Docker engine
-and run this command from the repository root.
+and run this command from the repository root. On macOS, keep the checkout in
+a directory shared with your Docker VM (typically under your home directory).
+The development containers bind-mount the source; a checkout under an unshared
+`/tmp` will not work.
 
 ```sh
 ./script/dev.sh

@@ -11,7 +11,7 @@ Preferred: a compiled `nova-cast` binary with the same stdin JSON / stdout JSON 
 Canvas supports two equally valid flows. This connector is for LAN launch on a home computer; headed pairing does not require it.
 
 - **A) Headed browser** — the user already has Canvas open (tab, phone, or Cast CAF appliance QR). Pair via `claim_canvas` / hosted MCP or OAuth `get_canvas`, then preview→publish. No Mac host helper or sink.
-- **B) Headless Cast Streaming** — native `nova-cast` 0.4.0+ JSON CLI/stdio MCP on macOS, Linux, or Windows: `discover` → `probe` (idle only) → abort if busy → `host_start` with `presentationURL` `https://nova.ardabot.ai/appliance` → `sink_start` → canvas tools with `binding.screenID` (`stream-…`). Native `host_start` launches Chrome and returns the bound stream- screen ID. Install is `nova-cast` plus Chrome (auto-detected or `NOVA_HOST_CHROME`). See [host](host/README.md) and [cast-sink](cast-sink/README.md).
+- **B) Headless Cast Streaming** — native `nova-cast` 0.4.0+ JSON CLI/stdio MCP on macOS, Linux, or Windows: `discover` → `probe` (idle only) → abort if busy → `host_start` with `presentationURL` `https://canvas.ardabot.ai/appliance` → `sink_start` → canvas tools with `binding.screenID` (`stream-…`). Native `host_start` launches Chrome and returns the bound stream- screen ID. Install is `nova-cast` plus Chrome (auto-detected or `NOVA_HOST_CHROME`). See [host](host/README.md) and [cast-sink](cast-sink/README.md).
 - **Legacy CAF** — `connect_screen` launches published receiver **C7FCF205** on a discovered Cast UUID. Alternate local path, not Streaming.
 
 ## Mac host rendering
@@ -20,7 +20,7 @@ The `host_start` / `host_status` / `host_stop` / `host_stream` commands own a Ch
 
 ## Headless Cast with hosted Canvas
 
-Path B uses local discovery plus host_start/sink_start against the existing hosted Canvas service (`https://nova.ardabot.ai/appliance`). Do not set up a local canvas server or claim offline operation. After the user selects an idle screen and authorizes launch, native `host_start` privately binds the appliance canvas via `bindHost` and returns `binding.screenID`. Continue with canvas commands through this local MCP/CLI using the `stream-…` screenID. Legacy CAF `connect_screen` is the alternate receiver-rendered path (C7FCF205). The cloud-hosted /mcp endpoint is the headed path; it cannot launch a local TV.
+Path B uses local discovery plus host_start/sink_start against the existing hosted Canvas service (`https://canvas.ardabot.ai/appliance`). Do not set up a local canvas server or claim offline operation. After the user selects an idle screen and authorizes launch, native `host_start` privately binds the appliance canvas via `bindHost` and returns `binding.screenID`. Continue with canvas commands through this local MCP/CLI using the `stream-…` screenID. Legacy CAF `connect_screen` is the alternate receiver-rendered path (C7FCF205). The cloud-hosted /mcp endpoint is the headed path; it cannot launch a local TV.
 
 The user grants local-computer access and selects the target screen. That launch request is sufficient: no separate hosted connector approval, OAuth login, QR scan or code. Reuse an already selected target and launch authorization. Keep hosted Canvas reachable during use. Verify actual browser receipts before reporting a successful build. If the user already has Canvas open, use headed claim_canvas instead of this LAN flow.
 
@@ -53,7 +53,7 @@ export NOVA_HOST_CHROME='/absolute/path/to/Google Chrome for Testing.app/Content
 # For one-shot CLI use a separate process after MCP releases the state lock:
 # "$NOVA_CLI" TOOL < private-request.json
 # Streaming order: discover, select, probe idle, host_start, sink_start.
-# Product presentationURL: https://nova.ardabot.ai/appliance
+# Product presentationURL: https://canvas.ardabot.ai/appliance
 # Use host_start.binding.screenID for subsequent canvas tools.
 # Legacy CAF: connect_screen with the selected UUID and confirmed:true.
 ```
