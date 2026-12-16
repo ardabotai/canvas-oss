@@ -729,24 +729,40 @@ fn upload(config: &Value, id: &str) -> Result<(), Error> {
     }
     Ok(())
 }
+// Linux x86-64 native streaming uses an unpacked extension. Branded Chrome
+// can report a healthy version while ignoring --load-extension. Prefer the
+// managed Chrome for Testing build on this platform instead of PATH discovery.
+fn prefer_managed_display_browser(os: &str, arch: &str) -> bool {
+    os == "linux" && arch == "x86_64"
+}
+
 fn setup_browser() -> Result<String, Error> {
-    if std::env::var_os("NOVA_DISPLAY_FORCE_DOWNLOAD").is_none() {
-        if let Some(path) = host::chrome_find::find_chrome() {
+    let force_download = std::env::var_os("NOVA_DISPLAY_FORCE_DOWNLOAD").is_some();
+    let cache = crate::store::default_state_dir().join("browser");
+    let pointer = cache.join("chrome.path");
+    if !force_download {
+        if let Some(path) = std::env::var_os("NOVA_HOST_CHROME").filter(|p| !p.is_empty()) {
+            let path = PathBuf::from(path);
+            if !path.is_file() {
+                return Err(Error::message("set_nova_host_chrome"));
+            }
             ensure_browser(&path)?;
             return Ok(path.to_string_lossy().into_owned());
         }
-    }
-    let cache = crate::store::default_state_dir().join("browser");
-    osutil::create_private_dir(&cache)?;
-    let pointer = cache.join("chrome.path");
-    if std::env::var_os("NOVA_DISPLAY_FORCE_DOWNLOAD").is_none() {
         if let Ok(path) = fs::read_to_string(&pointer) {
             let path = PathBuf::from(path.trim());
             if path.is_file() && check_browser(&path).is_ok() {
                 return Ok(path.to_string_lossy().into_owned());
             }
         }
+        if !prefer_managed_display_browser(std::env::consts::OS, std::env::consts::ARCH) {
+            if let Some(path) = host::chrome_find::find_chrome_auto() {
+                ensure_browser(&path)?;
+                return Ok(path.to_string_lossy().into_owned());
+            }
+        }
     }
+    osutil::create_private_dir(&cache)?;
     let platform = match (std::env::consts::OS, std::env::consts::ARCH) {
         ("linux", "x86_64") => "linux64",
         ("linux", "aarch64") => "linux-arm64",
@@ -904,8 +920,9 @@ fn preview(args: Value) -> Result<Value, Error> {
     let display = &canvas["result"]["display"]["container"];
     let width = display["width"].as_u64().unwrap_or(1920);
     let height = display["height"].as_u64().unwrap_or(1080);
-    let chrome = setup_browser()?;
-    let bytes = host::preview::capture(Path::new(&chrome), text(r, "previewURL")?, width, height)?;
+    let config = saved()?;
+    let chrome = text(&config, "chrome")?;
+    let bytes = host::preview::capture(Path::new(chrome), text(r, "previewURL")?, width, height)?;
     let folder = directory().join("previews");
     osutil::create_private_dir(&folder)?;
     // Caller IDs cannot choose paths. The filename is generated natively.
@@ -1343,6 +1360,15 @@ fn script_file(args: Value) -> Result<Value, Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn linux_x64_display_does_not_auto_select_branded_chrome() {
+        assert!(prefer_managed_display_browser("linux", "x86_64"));
+        assert!(!prefer_managed_display_browser("linux", "aarch64"));
+        assert!(!prefer_managed_display_browser("macos", "aarch64"));
+        assert!(!prefer_managed_display_browser("windows", "x86_64"));
+    }
+
     #[test]
     fn worker_liveness_is_required_without_legacy_receiver_viewport() {
         for state in ["failed", "stopped", "stopping", "recovering", "starting"] {

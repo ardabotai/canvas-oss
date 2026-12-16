@@ -1,6 +1,6 @@
 # nova-cast native CLI
 
-Native `nova-cast` 0.4.0 supports JSON CLI and stdio MCP (`nova-cast mcp`) on macOS, Linux, and Windows. All 51 MCP tool names, descriptions and input schemas are embedded in the binary: discovery/legacy CAF, catalog render, drafts/preview/publish, canvas interaction, host observe/input, Chrome capture and the Cast Streaming sink. Native host_start launches Chrome, binds the hosted appliance and returns binding.screenID; canvas tools accept those stream- IDs. Install is one Rust `nova-cast` 0.4.0 binary plus Chrome (auto-detected or `NOVA_HOST_CHROME`). There is no Node, npm, `setup.sh`, or `cli.mjs` path. State lives in `~/.nova-local` (override with `NOVA_LOCAL_STATE_DIR`). Windows mDNS browse may need a firewall allow; pin a receiver address if discover is empty.
+Native `nova-cast` 0.4.0 supports JSON CLI and stdio MCP (`nova-cast mcp`) on macOS, Linux, and Windows. The MCP tool names, descriptions and input schemas are embedded in the binary: discovery/legacy CAF, catalog render, drafts/preview/publish, canvas interaction, host observe/input, Chrome capture and the Cast Streaming sink. Native host_start launches Chrome, binds the hosted appliance and returns binding.screenID; canvas tools accept those stream- IDs. Install is one Rust `nova-cast` 0.4.0 binary plus Chrome (auto-detected or `NOVA_HOST_CHROME`). There is no Node, npm, `setup.sh`, or `cli.mjs` path. State lives in `~/.nova-local` (override with `NOVA_LOCAL_STATE_DIR`). Windows mDNS browse may need a firewall allow; pin a receiver address if discover is empty.
 
 ## Install (preferred)
 
@@ -74,7 +74,7 @@ printf '%s' '{"screenID":"UUID_FROM_DISCOVERY","slug":"weather","operationID":"p
 
 Environment: `NOVA_ORIGIN` (default `https://nova.ardabot.ai`), `NOVA_LOCAL_STATE_DIR` (default `~/.nova-local`).
 
-Mac Cast Streaming product presentation is always `https://nova.ardabot.ai/appliance` (hosted Canvas pairing QR + canvas). Do not use loopback smoke HTML or query URLs like `/cast?boot=6` for product casts; see `LocalConnector/cast-sink/README.md`.
+Mac Cast Streaming product presentation is always `https://canvas.ardabot.ai/appliance` (hosted Canvas pairing QR + canvas). Do not use loopback smoke HTML or query URLs like `/cast?boot=6` for product casts; see `LocalConnector/cast-sink/README.md`.
 
 ## Mac-rendered live A/V
 
@@ -106,7 +106,7 @@ The schema snapshot is `LocalConnector/cli/schema/mcp.json`, compiled into the b
 |------|------|
 | Headed QR/tab/phone / hosted MCP | User already has Canvas open; no local CLI |
 | Native `nova-cast host_start` / `sink_start` | Bound LAN TV + canvas (Chrome + this binary) |
-| Native `nova-cast mcp` | All 44 tools over stdio |
+| Native `nova-cast mcp` | Tool discovery and calls over stdio |
 | Legacy CAF `connect_screen` (C7FCF205) | Alternate local receiver-rendered launch |
 
 ## Cloud canvas displays and multiple screens
@@ -127,6 +127,15 @@ canvas display-browser --screen kitchen -- snapshot -i
 canvas display-browser --screen kitchen -- click @e3
 canvas display-browser --screen kitchen --action canvas
 ```
+
+On Linux x86-64, native display setup downloads and caches Chrome for Testing
+on the rendering computer by default. It doesn't use a regular Chrome
+installation just because it is present: that browser may ignore the unpacked
+capture extension. For offline or managed hosts, point `NOVA_HOST_CHROME` at
+an installed, compatible Chrome for Testing executable before connecting.
+A valid browser path does not prove capture: check `canvas display-status
+--screen kitchen` and confirm the receiver is displaying frames. The browser
+used for a connection is saved with that screen.
 
 Repeat connect with a different --screen and QR for each display. Every named
 screen has independent private credentials, Chrome, stream, revisions and drafts.

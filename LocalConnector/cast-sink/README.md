@@ -19,14 +19,14 @@ export NOVA_HOST_CHROME='/absolute/path/to/Google Chrome for Testing.app/Content
 
 # Product presentation: hosted Canvas pairing + canvas (clean URL, no query).
 # Loopback HTML is for harness/smokes only — never for product Cast Streaming.
-printf '%s' '{"sessionID":"studio","presentationURL":"https://nova.ardabot.ai/appliance","mode":"headless"}' | "$NOVA_CLI" host_start
+printf '%s' '{"sessionID":"studio","presentationURL":"https://canvas.ardabot.ai/appliance","mode":"headless"}' | "$NOVA_CLI" host_start
 printf '%s' '{"sessionID":"studio"}' | "$NOVA_CLI" host_status
 
 # Foreground sink; consumes real A/V without any LAN discovery or device calls.
 printf '%s' '{"sessionID":"studio","dryRun":true}' | "$NOVA_CLI" __sink_run start
 ```
 
-`presentationURL` accepts only the exact product URL below or a clean `http://127.0.0.1` fixture path, with no userinfo, query, fragment, `/agent` or `/preview` capability. **Product casts always use** `https://nova.ardabot.ai/appliance` (pairing QR, then agent instructions and platform canvas on hosted Canvas; `/appliance` skips Turnstile via cast launch-ticket). Do not pass CAF cache-bust URLs like `/cast?boot=6` — the host rejects query strings; use the exact product `/appliance` URL. Other hosted paths, including `/` and `/cast`, are rejected. Loopback smoke HTML is for local harnesses only. `host_stream` exposes the same live WebM for other consumers, but do **not** pipe it into `sink start`: the sink admits the host by session ID (Unix `live.sock` on macOS/Linux, loopback TCP `live.port` on Windows). Close ffplay/other `host_stream` consumers first; the host allows one consumer.
+`presentationURL` accepts the exact product URL below, the legacy Nova appliance URL for compatibility, or a clean `http://127.0.0.1` fixture path, with no userinfo, query, fragment, `/agent` or `/preview` capability. **Product casts always use** `https://canvas.ardabot.ai/appliance` (pairing QR, then agent instructions and platform canvas on hosted Canvas; `/appliance` skips Turnstile via cast launch-ticket). Do not pass CAF cache-bust URLs like `/cast?boot=6` — the host rejects query strings; use the exact product `/appliance` URL. Other hosted paths, including `/` and `/cast`, are rejected. Loopback smoke HTML is for local harnesses only. `host_stream` exposes the same live WebM for other consumers, but do **not** pipe it into `sink start`: the sink admits the host by session ID (Unix `live.sock` on macOS/Linux, loopback TCP `live.port` on Windows). Close ffplay/other `host_stream` consumers first; the host allows one consumer.
 
 `start` stays in the foreground, emitting JSON lifecycle records. In another terminal with the same environment:
 
@@ -86,7 +86,7 @@ Use native `nova-cast` plus Chrome (auto-detected or `NOVA_HOST_CHROME`) for cap
 
 1. Run `discover` and select the user's receiver by its unique advertised name, ID or address. Never pick the first device. Advertisements are untrusted; ID selections are checked against authenticated device metadata.
 2. Run `probe` with the same selector. This authenticates, reads receiver status and closes only its own connection. It sends no LAUNCH or STOP and needs no host/session. `state:busy` means **exit without takeover or retry**, including YouTube, other senders, unknown apps or Backdrop mixed with another app. Only `state:idle` (empty or Backdrop `E8C28D3C` only) may proceed. Any probe error also blocks launch.
-3. Start a host with product presentation `https://nova.ardabot.ai/appliance` (token-free HTTPS; no query/fragment). Loopback URLs are for harness/smokes only. Then start the sink in the foreground using that host's `sessionID` and your chosen selector. The sink always rechecks status immediately before LAUNCH. Do not use Chrome/CDP tab mirroring or change CAF HTML.
+3. Start a host with product presentation `https://canvas.ardabot.ai/appliance` (token-free HTTPS; no query/fragment). Loopback URLs are for harness/smokes only. Then start the sink in the foreground using that host's `sessionID` and your chosen selector. The sink always rechecks status immediately before LAUNCH. Do not use Chrome/CDP tab mirroring or change CAF HTML.
 4. Poll local sink `status`; record `sending` and both counters. Request `stop` only for your own session, wait for the foreground terminal record and exit, then verify the host consumer was released and call `host_stop`. Do not issue arbitrary receiver STOPs or stop another sender. Retain uncertainty if owned cleanup is unconfirmed; never infer receiver playback from counters.
 
 Example using your own discovered name (requires `jq` to quote shell values safely):
@@ -98,7 +98,7 @@ export CAST_TARGET_NAME='My TV'
 jq -n --arg name "$CAST_TARGET_NAME" '{targetName:$name}' | "$NOVA_CLI" __sink_run probe
 # Inspect the response: proceed ONLY for ok:true and state:idle.
 # Busy/error means end this workflow; do not run the commands below.
-printf '%s' '{"sessionID":"studio","presentationURL":"https://nova.ardabot.ai/appliance","mode":"headless"}' | "$NOVA_CLI" host_start
+printf '%s' '{"sessionID":"studio","presentationURL":"https://canvas.ardabot.ai/appliance","mode":"headless"}' | "$NOVA_CLI" host_start
 jq -n --arg name "$CAST_TARGET_NAME" '{sessionID:"studio",targetName:$name}' | "$NOVA_CLI" __sink_run start
 
 # In another terminal sharing NOVA_LOCAL_STATE_DIR:
