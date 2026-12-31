@@ -2,7 +2,7 @@
 name = "nova-cast"
 version = "0.4.0"
 edition = "2021"
-rust-version = "1.85"
+rust-version = "1.89"
 description = "Canvas Cast native CLI and stdio MCP: discover screens, launch Chrome capture, deliver Cast Streaming and control a hosted canvas"
 license = "MIT"
 publish = false
@@ -27,7 +27,7 @@ rcgen = { version = "0.13", default-features = false, features = ["ring"] }
 sha2 = "0.10"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 rqrr = "0.10"
-zip = { version = "0.6", default-features = false, features = ["deflate"] }
+zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 serde = { version = "1", features = ["derive"] }

@@ -22,7 +22,7 @@
     "react-dom": "^19.1.0",
     "tailwindcss": "4.2.1",
     "three": "^0.180.0",
-    "zod": "4.3.6"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",
@@ -35,5 +35,13 @@
     "esbuild": "^0.25.12",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn": "7.1.2",
+      "source-map-js": "1.2.4",
+      "tinypool": "2.1.2",
+      "vite": "7.3.8"
+    }
   }
 }
